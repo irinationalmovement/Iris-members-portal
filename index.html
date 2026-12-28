@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حركة إيرس الوطنية | IRIS National Movement</title>
+    <meta name="description" content="حركة إيرس الوطنية - حركة شبابية وطنية مستقلة، نهضة فكرية رافدية نحو عراق حر ومزدهر.">
+
+    <!-- PWA & Home Screen App Name ("إيرس" / "Iris") -->
+    <meta name="application-name" content="إيرس">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="إيرس">
+    <meta name="theme-color" content="#3B258A">
+    <link id="dynamic-pwa-manifest" rel="manifest" href="./manifest.webmanifest">
+    <link id="dynamic-favicon-icon" rel="icon" type="image/png" sizes="512x512" href="./iris-icon-512.png">
+    <link id="dynamic-apple-touch-icon" rel="apple-touch-icon" href="./iris-icon-512.png">
+
+    <!-- Google Fonts: Cairo, Tajawal, Amiri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN + Selector Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: ['selector', '[data-theme="dark"]'],
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif'],
+                            amiri: ['Amiri', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* ==================== Color System: Bluish-Purple / Deep Indigo-Violet + Luminous Iris ==================== */
+        :root,
+        [data-theme="light"] {
+            --bg-main: #EFEAFF;
+            --bg-surface: #FAF7FF;
+            --bg-surface-alt: #E2D8FF;
+            --bg-header: rgba(235, 226, 255, 0.94);
+            --text-primary: #1A1438;
+            --text-secondary: #3E336E;
+            --text-muted: #645896;
+            --border-color: #B9A5F5;
+            --iris-primary: #5B3FD9;
+            --iris-vivid: #7353E5;
+            --iris-light-tint: #8E72F2;
+            --iris-soft: rgba(115, 83, 229, 0.16);
+            --shadow-card: 0 12px 28px -10px rgba(49, 34, 128, 0.18);
+            --hero-bg:
+                radial-gradient(circle at 22% 18%, rgba(112, 92, 235, 0.24) 0%, transparent 48%),
+                radial-gradient(circle at 82% 24%, rgba(145, 102, 242, 0.20) 0%, transparent 46%),
+                linear-gradient(180deg, #E8E0FF 0%, #F3EEFF 65%, #EFEAFF 100%);
+            --sig-stage-bg:
+                radial-gradient(circle at 38% 32%, rgba(142, 114, 242, 0.42) 0%, rgba(58, 41, 138, 0.92) 62%, rgba(33, 23, 88, 0.98) 100%);
+            --media-stage-bg:
+                radial-gradient(circle at 18% 20%, rgba(111, 93, 232, 0.22) 0%, transparent 46%),
+                radial-gradient(circle at 85% 80%, rgba(142, 102, 240, 0.18) 0%, transparent 48%),
+                linear-gradient(145deg, #E4DCFF 0%, #EFEAFF 55%, #E0D6FF 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #1C1444;
+            --bg-surface: #271C5C;
+            --bg-surface-alt: #332575;
+            --bg-header: rgba(31, 22, 74, 0.94);
+            --text-primary: #F6F4FF;
+            --text-secondary: #D8D1FA;
+            --text-muted: #A49AD9;
+            --border-color: #5642A8;
+            --iris-primary: #6649E3;
+            --iris-vivid: #7C5FF0;
+            --iris-light-tint: #9B82FF;
+            --iris-soft: rgba(155, 130, 255, 0.22);
+            --shadow-card: 0 14px 34px -10px rgba(17, 11, 46, 0.45);
+            --hero-bg:
+                radial-gradient(circle at 20% 15%, rgba(107, 92, 235, 0.34) 0%, transparent 46%),
+                radial-gradient(circle at 82% 28%, rgba(154, 114, 250, 0.24) 0%, transparent 48%),
+                linear-gradient(180deg, #251B59 0%, #1E1649 62%, #1C1444 100%);
+            --sig-stage-bg:
+                radial-gradient(circle at 35% 30%, rgba(155, 130, 255, 0.36) 0%, rgba(56, 39, 133, 0.94) 64%, rgba(31, 22, 82, 0.98) 100%);
+            --media-stage-bg:
+                radial-gradient(circle at 12% 18%, rgba(114, 96, 242, 0.30) 0%, transparent 44%),
+                radial-gradient(circle at 88% 78%, rgba(158, 115, 250, 0.22) 0%, transparent 46%),
+                linear-gradient(140deg, #241957 0%, #2C1F69 52%, #1E154A 100%);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-surface-alt {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-input {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--iris-light-tint);
+            box-shadow: 0 0 0 3px rgba(155, 130, 255, 0.24);
+        }
+
+        .text-sec { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+        .border-thm { border-color: var(--border-color); }
+
+        .hero-backdrop { background: var(--hero-bg); }
+
+        .media-broadcast-stage {
+            background: var(--media-stage-bg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-grid-pattern {
+            background-image:
+                linear-gradient(to right, rgba(166, 145, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(166, 145, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .btn-iris-royal {
+            background: linear-gradient(135deg, #583AD6 0%, #7455EC 55%, #9579FF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px rgba(108, 82, 232, 0.32);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .btn-iris-royal:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        .btn-ig-post {
+            background: linear-gradient(135deg, #833AB4 0%, #C13584 52%, #E1306C 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(193, 53, 132, 0.26);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .btn-ig-post:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+        @keyframes fadeUpFast {
+            from { opacity: 0.72; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-view { animation: fadeUpFast 0.18s ease-out both; }
+
+        @keyframes slideStageIn {
+            from { opacity: 0.65; transform: translateX(8px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-stage { animation: slideStageIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        .sandana-collapse {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sandana-collapse.open { grid-template-rows: 1fr; }
+        .sandana-collapse-inner { overflow: hidden; }
+
+        .iris-hero-sun-stage {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            place-items: center;
+            width: clamp(13rem, 24vw, 17rem);
+            aspect-ratio: 1;
+        }
+
+        .iris-hero-orbit {
+            position: absolute;
+            inset: 2%;
+            border: 1px solid rgba(176, 152, 255, 0.36);
+            border-radius: 50%;
+            box-shadow: 0 0 26px rgba(124, 95, 240, 0.24), inset 0 0 20px rgba(124, 95, 240, 0.14);
+            z-index: 0;
+            animation: irisSunOrbit 30s linear infinite;
+            will-change: transform;
+        }
+
+        .iris-celestial { position: absolute; display: block; border-radius: 50%; pointer-events: none; }
+
+        .iris-celestial-sun {
+            width: 25px;
+            height: 25px;
+            top: -12px;
+            left: calc(50% - 12px);
+            background: radial-gradient(circle at 35% 35%, #fff8bd 0 12%, #ffe66d 35%, #f5a900 78%);
+            box-shadow: 0 0 9px 4px rgba(255, 210, 55, 0.7), 0 0 25px 9px rgba(255, 184, 0, 0.38);
+        }
+
+        .iris-celestial-moon {
+            width: 23px;
+            height: 23px;
+            bottom: 4px;
+            right: 12%;
+            background: radial-gradient(circle at 35% 35%, #fff 0 10%, #e7dcff 45%, #a78bfa 100%);
+            box-shadow: 0 0 9px 4px rgba(221, 206, 255, 0.72), 0 0 24px 8px rgba(167, 139, 250, 0.35);
+            overflow: hidden;
+        }
+
+        .iris-celestial-moon:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: -4px;
+            left: 8px;
+            border-radius: 50%;
+            background: #241957;
+            box-shadow: -2px 0 5px rgba(221, 206, 255, 0.3);
+        }
+
+        .iris-hero-halo {
+            position: absolute;
+            inset: 18%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 95, 240, 0.34), rgba(82, 58, 196, 0.14) 58%, transparent 72%);
+            filter: blur(8px);
+            z-index: 0;
+        }
+
+        .iris-hero-emblem {
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 14px rgba(155, 130, 255, 0.42));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .iris-hero-orbit { animation: none; }
+        }
+
+        @keyframes irisSunOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .iris-sun-rays { transform-box: view-box; transform-origin: 100px 100px; }
+
+        @keyframes drawSunOnce {
+            0% { stroke-dashoffset: var(--sun-dash, 220); opacity: 0.35; }
+            15% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        .sun-draw-once {
+            stroke-dasharray: var(--sun-dash, 220);
+            stroke-dashoffset: var(--sun-dash, 220);
+            animation: drawSunOnce var(--sun-dur, 0.85s) cubic-bezier(0.22, 1, 0.36, 1) var(--sun-delay, 0s) forwards;
+            will-change: stroke-dashoffset, opacity;
+        }
+
+        .iris-signature-stage {
+            background: var(--sig-stage-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes drawSigOnce {
+            0% { stroke-dashoffset: var(--sig-dash, 1150); opacity: 0.3; }
+            15% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        .sig-draw-once {
+            stroke-dasharray: var(--sig-dash, 1150);
+            stroke-dashoffset: var(--sig-dash, 1150);
+            animation: drawSigOnce var(--sig-dur, 1.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay, 0s) forwards;
+            will-change: stroke-dashoffset, opacity;
+        }
+
+        /* ==================== Isolated New Year Splash Intro Overlay (#iris-intro-overlay) ==================== */
+        #iris-intro-overlay {
+            z-index: 90;
+            background: radial-gradient(circle at 50% 18%, #1d154a 0%, #0e0a26 52%, #05040f 100%);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #iris-intro-overlay.iris-intro-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.03);
+        }
+
+        .iris-intro-glass {
+            background: rgba(24, 17, 62, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .iris-intro-gold-title {
+            background: linear-gradient(135deg, #FFF5C8 0%, #D4AF37 52%, #B58922 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.38));
+        }
+
+        .iris-ornament-path {
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .iris-ornament-path.is-drawn { stroke-dashoffset: 0; }
+
+        .iris-ink-title {
+            opacity: 0;
+            clip-path: inset(0 0 0 100%);
+            filter: blur(8px);
+            transform: translateY(6px);
+            transition: clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease, filter 1s ease, transform 1s ease;
+        }
+        .iris-ink-title.is-drawn {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .iris-ink-line {
+            position: relative;
+            opacity: 0;
+            clip-path: inset(0 0 0 100%);
+            filter: blur(7px);
+            transform: translateY(10px);
+            transition: clip-path 1.2s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.9s ease, filter 1.05s ease, transform 1.05s ease;
+        }
+        .iris-ink-line.is-drawn {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .iris-ink-line::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(270deg, transparent 0%, rgba(243, 229, 171, 0.25) 50%, transparent 100%);
+            transform: translateX(110%);
+            opacity: 0;
+        }
+        .iris-ink-line.is-drawn::after { animation: irisGoldenShimmer 1.3s ease-out forwards; }
+
+        @keyframes irisGoldenShimmer {
+            0% { transform: translateX(110%); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateX(-110%); opacity: 0; }
+        }
+
+        .iris-ink-fade {
+            opacity: 0;
+            filter: blur(6px);
+            transform: translateY(8px);
+            transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+        }
+        .iris-ink-fade.is-drawn {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        @keyframes irisFloatBtn {
+            0%, 100% { transform: translateY(0); box-shadow: 0 10px 28px rgba(212, 175, 55, 0.34); }
+            50% { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(212, 175, 55, 0.5); }
+        }
+
+        #iris-next-btn {
+            background: linear-gradient(135deg, #E5C45E 0%, #B89028 100%);
+            color: #090617;
+            animation: irisFloatBtn 3s ease-in-out infinite;
+            transition: opacity 0.45s ease, transform 0.25s ease, filter 0.25s ease;
+        }
+        #iris-next-btn:hover { filter: brightness(1.08); }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 95;
+            transition: opacity 0.3s ease;
+        }
+
+        #sparkleCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 45;
+            opacity: 0.55;
+            transition: opacity 0.3s ease;
+        }
+
+        .reading-progress-track {
+            position: sticky;
+            top: 5rem;
+            z-index: 30;
+            height: 4px;
+            width: 100%;
+            background: rgba(155, 130, 255, 0.16);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .reading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #D4AF37 0%, #9B82FF 60%, #6649E3 100%);
+            transition: width 0.12s linear;
+        }
+
+        .comfort-reading p,
+        .comfort-reading .space-y-4 > div {
+            line-height: 2.25 !important;
+            letter-spacing: 0.01em;
+        }
+
+        .iris-intro-scroll::-webkit-scrollbar { width: 4px; }
+        .iris-intro-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 99px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-500 selection:text-white">
+
+    <!-- Subtle ambient golden/violet sparkles & bokeh layer -->
+    <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+    <!-- Continuous lightweight snowfall above both intro and main app -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <!-- Isolated 7-Step New Year / Christmas Splash Intro Overlay -->
+    <div id="iris-intro-overlay" class="fixed inset-0 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+        <div class="relative z-10 w-full max-w-2xl flex flex-col items-center">
+            <div class="mb-4 flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full border border-amber-400/50 bg-amber-400/10 flex items-center justify-center text-amber-200">
+                    <span id="intro-sun-host" class="w-8 h-8 flex items-center justify-center"></span>
+                </div>
+                <span class="mt-2 text-xs sm:text-sm font-bold text-amber-100/90">حركة إيرس الوطنية</span>
+            </div>
+
+            <div id="iris-intro-card" class="iris-intro-glass w-full rounded-3xl p-6 sm:p-10 max-h-[68vh] sm:max-h-[72vh] overflow-y-auto iris-intro-scroll transition-all duration-500">
+                <div class="flex justify-center mb-4">
+                    <svg class="w-40 h-5" viewBox="0 0 200 24" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="irisGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+                                <stop offset="50%" stop-color="#F3E5AB" stop-opacity="1"/>
+                                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <path id="iris-ornament-left" class="iris-ornament-path" d="M100 12 L10 12" stroke="url(#irisGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <path id="iris-ornament-right" class="iris-ornament-path" d="M100 12 L190 12" stroke="url(#irisGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle id="iris-ornament-dot" cx="100" cy="12" r="3" fill="#D4AF37" class="opacity-0 transition-opacity duration-700"/>
+                    </svg>
+                </div>
+
+                <div id="iris-step-badge-wrap" class="hidden justify-center mb-3">
+                    <span id="iris-step-badge" class="iris-ink-fade px-4 py-1 rounded-full text-xs sm:text-sm font-bold border border-amber-400/40 bg-amber-400/10 text-amber-100"></span>
+                </div>
+
+                <h1 id="iris-step-title" class="iris-ink-title font-amiri text-3xl sm:text-4xl font-bold text-center iris-intro-gold-title mb-5 leading-snug min-h-[2.5rem]"></h1>
+
+                <div id="iris-step-content" class="text-base sm:text-lg text-violet-50/95 leading-[1.95] sm:leading-[2.05] text-center sm:text-justify space-y-4"></div>
+
+                <div id="iris-legal-tips" class="hidden mt-5 text-right space-y-2.5"></div>
+
+                <div id="iris-step-signature" class="iris-ink-fade hidden mt-6 pt-4 border-t border-amber-400/25 text-center text-amber-100 font-amiri text-lg sm:text-xl"></div>
+            </div>
+
+            <button id="iris-next-btn" type="button" onclick="handleIntroNextClick()" class="hidden opacity-0 mt-7 px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                <span id="iris-next-btn-text">انتقل للتالي</span>
+                <span aria-hidden="true">←</span>
+            </button>
+
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" onclick="openGreetingCardModal('intro')" class="px-4 py-2 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/45 text-amber-100 text-xs font-extrabold transition-all">
+                    بطاقة معايدة إيرس ✦
+                </button>
+                <button type="button" onclick="jumpToIntroMessage(2)" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-violet-100 text-xs font-bold transition-all">
+                    رسالة المؤسس
+                </button>
+                <button type="button" onclick="jumpToIntroMessage(5)" class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-violet-100 text-xs font-bold transition-all">
+                    النصائح القانونية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Top Header ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 theme-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openSidebar()" aria-label="فتح القائمة الجانبية" title="القائمة الجانبية" class="w-11 h-11 rounded-2xl theme-surface hover:border-violet-400 flex items-center justify-center text-indigo-800 dark:text-violet-200 transition-all active:scale-95">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-start group">
+                        <div class="w-11 h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <span id="header-sun-host" class="w-10 h-10 flex items-center justify-center text-indigo-800 dark:text-white"></span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span id="brand-title-text" class="text-base sm:text-lg font-black leading-none">حركة إيرس الوطنية</span>
+                            <span class="text-[11px] font-semibold text-indigo-700 dark:text-violet-300 mt-1">Iris National Movement</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" title="تبديل اللغة / Switch Language" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-violet-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-violet-200 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        <span id="lang-btn-label">EN</span>
+                    </button>
+
+                    <button type="button" onclick="toggleTheme()" aria-label="تبديل المظهر" title="المظهر الفاتح / المظهر الداكن" class="w-11 h-11 rounded-2xl theme-surface hover:border-violet-400 flex items-center justify-center text-indigo-800 dark:text-amber-300 transition-all">
+                        <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg id="theme-icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== Slide-Out Sidebar Drawer ==================== -->
+    <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-indigo-950/60 backdrop-blur-sm transition-opacity"></div>
+    <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-200 flex flex-col justify-between p-5 overflow-y-auto">
+        <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-thm">
+                <div class="flex items-center gap-2.5">
+                    <span id="sidebar-sun-host" class="w-7 h-7 flex items-center justify-center text-indigo-800 dark:text-violet-200"></span>
+                    <h2 id="sidebar-brand" class="text-base font-black">حركة إيرس الوطنية</h2>
+                </div>
+                <button type="button" onclick="closeSidebar()" aria-label="إغلاق" class="w-8 h-8 rounded-xl theme-surface-alt flex items-center justify-center text-sec hover:text-violet-400">✕</button>
+            </div>
+
+            <nav id="sidebar-nav-links" class="space-y-1"></nav>
+        </div>
+
+        <div class="pt-4 mt-4 border-t border-thm space-y-2.5">
+            <!-- Quick Atmosphere Controls (Persisted) -->
+            <div class="p-3 rounded-2xl theme-surface-alt space-y-2">
+                <div class="flex items-center justify-between text-xs font-extrabold text-indigo-800 dark:text-violet-200">
+                    <span>الأجواء والصوت</span>
+                    <button type="button" onclick="toggleAudioSetting()" class="px-2.5 py-1 rounded-lg bg-violet-600/20 text-[11px]">
+                        <span id="sidebar-audio-label">الصوت: مغلق</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="toggleSnowSetting()" class="px-2.5 py-2 rounded-xl theme-surface text-[11px] font-extrabold flex items-center justify-between">
+                        <span>الثلج</span>
+                        <span id="sidebar-snow-status">مفعل</span>
+                    </button>
+                    <button type="button" onclick="toggleSparkleSetting()" class="px-2.5 py-2 rounded-xl theme-surface text-[11px] font-extrabold flex items-center justify-between">
+                        <span>البريق</span>
+                        <span id="sidebar-sparkle-status">مفعل</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="closeSidebar(); jumpToIntroMessage(2);" class="px-2.5 py-2 rounded-xl bg-amber-400/15 text-amber-200 text-[11px] font-extrabold text-center">
+                        رسالة المؤسس
+                    </button>
+                    <button type="button" onclick="closeSidebar(); jumpToIntroMessage(5);" class="px-2.5 py-2 rounded-xl bg-amber-400/15 text-amber-200 text-[11px] font-extrabold text-center">
+                        النصائح القانونية
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeSidebar(); replayNewYearIntro();" class="w-full p-3 rounded-2xl theme-surface-alt hover:border-amber-400/60 text-amber-200 flex items-center justify-between text-xs sm:text-sm font-extrabold transition-all">
+                <span id="sidebar-replay-intro-label">إعادة عرض الافتتاحية</span>
+                <span>✦</span>
+            </button>
+
+            <button type="button" onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-700 via-violet-600 to-indigo-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-1.15 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/>
+                    </svg>
+                    <span id="sidebar-iphone-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للآيفون</span>
+                </div>
+                <span class="text-xs">←</span>
+            </button>
+
+            <button type="button" onclick="sidebarNavigate('android-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-600 via-purple-600 to-violet-700 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.87 3.23c-1.4-.63-2.96-.99-4.64-.99s-3.24.36-4.64.99L5.35 6.81c-.18-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.1 9.48C3.61 10.85 1.9 13.38 1.56 16.3h20.88c-.34-2.92-2.05-5.45-4.84-6.82zM7 13.75c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+                    </svg>
+                    <span id="sidebar-android-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للأندرويد</span>
+                </div>
+                <span class="text-xs">←</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== Main Dynamic Page Container ==================== -->
+    <main id="main-content" class="pt-20 min-h-screen"></main>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                <button id="footer-replay-intro-btn" type="button" onclick="replayNewYearIntro()" class="px-5 py-2.5 rounded-2xl theme-surface-alt hover:border-amber-400/70 text-amber-200 text-xs sm:text-sm font-extrabold transition-all">
+                    إعادة معاينة افتتاحية العام الجديد ✦
+                </button>
+                <button type="button" onclick="openGreetingCardModal('home')" class="px-5 py-2.5 rounded-2xl btn-iris-royal text-xs sm:text-sm font-extrabold transition-all">
+                    بطاقة معايدة إيرس (PNG)
+                </button>
+                <button type="button" onclick="toggleSnowSetting()" class="px-4 py-2.5 rounded-2xl theme-surface-alt text-xs font-extrabold text-sec">
+                    <span id="footer-snow-label">الثلج: مفعل</span>
+                </button>
+                <button type="button" onclick="toggleAudioSetting()" class="px-4 py-2.5 rounded-2xl theme-surface-alt text-xs font-extrabold text-sec">
+                    <span id="footer-audio-label">الصوت: مغلق</span>
+                </button>
+            </div>
+
+            <p class="text-xs text-mut mb-7">قنوات التواصل الرسمية ستُضاف هنا بعد اعتماد روابطها والتحقق منها.</p>
+
+            <div class="w-full border-t border-thm pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
+                <span class="font-bold text-indigo-800 dark:text-violet-300">حركة إيرس الوطنية — Iris National Movement</span>
+                <span>© 2026</span>
+            </div>
+            <div class="max-w-3xl text-center text-[11px] text-mut leading-relaxed mt-5">هذا الموقع واجهة تعريفية؛ لا تُعد النماذج أو البيانات المحلية طلبات مستلمة أو عضويات معتمدة. لا تُدخل معلومات شخصية حساسة.</div>
+        </div>
+    </footer>
+
+    <!-- ==================== Modals & Toast ==================== -->
+    <div id="android-install-modal" onclick="if(event.target === this) closeAndroidInstallModal()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-indigo-950/75 backdrop-blur-md p-4">
+        <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative text-center space-y-4">
+            <button type="button" onclick="closeAndroidInstallModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
+            <div id="aim-icon-preview" class="w-24 h-24 mx-auto rounded-3xl theme-surface-alt border-2 border-violet-400/50 flex items-center justify-center shadow-lg overflow-hidden"></div>
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold">Android PWA</span>
+                <h3 id="aim-title" class="text-xl font-black mt-2">هل تريد تثبيت تطبيق "إيرس"؟</h3>
+                <p id="aim-desc" class="text-xs sm:text-sm text-sec mt-1.5 leading-relaxed">سيُثبّت التطبيق باسم <strong>إيرس</strong> وبشعار الحركة مباشرة على جهازك.</p>
+            </div>
+            <div id="aim-fallback-steps" class="hidden text-start p-4 rounded-2xl theme-surface-alt space-y-2 text-xs text-sec leading-relaxed">
+                <p id="aim-fallback-reason" class="font-bold text-amber-600 dark:text-amber-300"></p>
+                <p id="aim-step-1"></p>
+                <p id="aim-step-2"></p>
+                <p id="aim-step-3"></p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button id="aim-confirm-btn" type="button" onclick="confirmAndroidInstallFromModal()" class="flex-1 btn-iris-royal py-3 px-4 rounded-2xl text-sm font-extrabold">تثبيت التطبيق</button>
+                <button id="aim-cancel-btn" type="button" onclick="closeAndroidInstallModal()" class="py-3 px-4 rounded-2xl theme-surface-alt text-xs font-extrabold text-sec">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/65 backdrop-blur-sm p-4">
+        <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative">
+            <button type="button" onclick="closeLeaderModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
+            <div id="lm-photo-box" class="w-28 h-28 mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-violet-400/50 flex flex-col items-center justify-center mb-4"></div>
+            <div class="text-center mb-5">
+                <h3 id="lm-name" class="text-xl font-black"></h3>
+                <span id="lm-role" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-violet-600/20 text-indigo-800 dark:text-violet-200 text-xs font-extrabold"></span>
+            </div>
+            <div class="space-y-3 text-start">
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-bio-label" class="text-xs font-extrabold text-indigo-800 dark:text-violet-200 block mb-1">نبذة</span>
+                    <p id="lm-bio" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
+                </div>
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-tasks-label" class="text-xs font-extrabold text-indigo-800 dark:text-violet-200 block mb-1">المهام</span>
+                    <p id="lm-tasks" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-[99] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#2B1E66] border border-violet-400/50 text-white text-xs sm:text-sm font-bold shadow-2xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Shareable New Year / IRIS Greeting Card Modal -->
+    <div id="greeting-card-modal" onclick="if(event.target === this) closeGreetingCardModal()" class="fixed inset-0 z-[105] hidden items-center justify-center bg-indigo-950/80 backdrop-blur-md p-4">
+        <div class="theme-surface rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl animate-view relative space-y-4">
+            <button type="button" onclick="closeGreetingCardModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
+            <div class="text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-200 text-xs font-extrabold">IRIS GREETING CARD</span>
+                <h3 class="text-xl font-black mt-1.5">بطاقة معايدة حركة إيرس الوطنية</h3>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-violet-400/40 bg-indigo-950/40">
+                <canvas id="greetingCardCanvas" width="960" height="540" class="w-full h-auto block"></canvas>
+            </div>
+            <p id="greeting-card-quote" class="text-xs sm:text-sm text-sec text-center leading-relaxed p-3 rounded-2xl theme-surface-alt">
+                كل عام وعائلة حركة إيرس الوطنية بألف خير — لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="downloadGreetingCardPng()" class="flex-1 btn-iris-royal py-3 px-4 rounded-2xl text-xs sm:text-sm font-extrabold">
+                    تنزيل البطاقة (PNG)
+                </button>
+                <button type="button" onclick="copyGreetingCardText()" class="flex-1 py-3 px-4 rounded-2xl theme-surface-alt hover:border-violet-400 text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-violet-200">
+                    نسخ نص التهنئة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+         * 1. Constants, Media Artwork Generator & Original Instagram News Item
+         * ===================================================================== */
+        const IRAQ_GOVERNORATES = [
+            'بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف الأشرف', 'كربلاء المقدسة',
+            'السليمانية', 'الأنبار', 'بابل', 'ديالى', 'ذي قار', 'صلاح الدين',
+            'واسط', 'المثنى', 'القادسية', 'ميسان', 'كركوك', 'دهوك'
+        ];
+
+        const MESSAGE_TYPES = ['استفسار', 'مقترح', 'شكوى', 'انضمام', 'إعلامي'];
+        const VICTORY_DAY_URL = 'https://www.instagram.com/p/Dgw-TwrBh-V/?lqvp=Y2JlNmRiZHpibjJ1';
+        const JOIN_FORM_TARGET_FILE = './iris-join-form.html';
+        const INTRO_STORAGE_KEY = 'iris_newyear_intro_seen';
+
+        function isSandboxedPreviewEnvironment() {
+            try {
+                if (window.frameElement) return true;
+                if (window.location && (window.location.protocol === 'blob:' || window.location.protocol === 'data:')) return true;
+            } catch (err) {
+                return true;
+            }
+            return false;
+        }
+
+        function escapeAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        const artworkCache = new Map();
+
+        function createMediaArtworkUri(title, date, category, themeVariant = 'iris') {
+            const cacheKey = `${title}|${date}|${category}|${themeVariant}`;
+            if (artworkCache.has(cacheKey)) return artworkCache.get(cacheKey);
+            const safeTitle = String(title || 'إيرس').replace(/[<>&"]/g, '');
+            const safeDate = String(date || '2026').replace(/[<>&"]/g, '');
+            const safeCat = String(category || 'news').replace(/[<>&"]/g, '');
+
+            if (themeVariant === 'victory') {
+                const victorySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+                    <defs>
+                        <linearGradient id="vBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#231957"/><stop offset="50%" stop-color="#3B298A"/><stop offset="100%" stop-color="#6549DB"/>
+                        </linearGradient>
+                        <linearGradient id="vGold" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FDE047"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="960" height="540" fill="url(#vBg)"/>
+                    <rect x="0" y="0" width="960" height="10" fill="#DC2626"/><rect x="0" y="10" width="960" height="8" fill="#F8FAFC"/><rect x="0" y="18" width="960" height="8" fill="#1E184A"/>
+                    <circle cx="480" cy="210" r="68" fill="rgba(130,104,245,0.28)" stroke="url(#vGold)" stroke-width="2.5"/>
+                    <polygon points="480,152 492,190 532,190 499,214 511,252 480,228 449,252 461,214 428,190 468,190" fill="url(#vGold)"/>
+                    <text x="480" y="72" text-anchor="middle" fill="#FDE68A" font-size="16" font-family="Cairo, sans-serif" font-weight="900">ذكرى يوم النصر العراقي • ${safeDate}</text>
+                    <text x="480" y="366" text-anchor="middle" fill="#FFFFFF" font-size="42" font-family="Cairo, sans-serif" font-weight="900">${safeTitle}</text>
+                    <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="19" font-family="Cairo, sans-serif" font-weight="700">صمود الوطن ووحدة الصف • حركة إيرس الوطنية</text>
+                </svg>`;
+                const uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(victorySvg);
+                artworkCache.set(cacheKey, uri);
+                return uri;
+            }
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+                <defs>
+                    <linearGradient id="mGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#231959"/><stop offset="52%" stop-color="#432FA3"/><stop offset="100%" stop-color="#6E52E8"/>
+                    </linearGradient>
+                </defs>
+                <rect width="960" height="540" fill="url(#mGrad)"/>
+                <circle cx="480" cy="195" r="78" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5"/>
+                <text x="480" y="62" text-anchor="middle" fill="#FFFFFF" font-size="16" font-family="Cairo, sans-serif" font-weight="800">${safeCat} • ${safeDate}</text>
+                <text x="480" y="365" text-anchor="middle" fill="#FFFFFF" font-size="34" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 46)}</text>
+                <text x="480" y="406" text-anchor="middle" fill="#E9D5FF" font-size="17" font-family="Cairo, sans-serif" font-weight="700">المركز الإعلامي • حركة إيرس الوطنية</text>
+            </svg>`;
+            const uri = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+            artworkCache.set(cacheKey, uri);
+            return uri;
+        }
+
+        const VICTORY_DAY_NEWS_ITEM = {
+            id: 'm-victory-day',
+            title: 'يوم النصر العراقي',
+            date: '2026/12/10',
+            category: 'news',
+            categoryName: 'الأخبار',
+            summary: 'استحضار لمعاني الصمود والتضحية والوحدة الوطنية في ذكرى يوم النصر العراقي، مع رابط المنشور الأصلي في إنستغرام.',
+            body: 'في ذكرى يوم النصر العراقي، تستحضر حركة إيرس الوطنية تضحيات العراقيين وصمودهم في حماية الأرض والكرامة الوطنية، مؤكدةً أن صون النصر يكون بالوعي والعمل المؤسسي وترسيخ قيم الحرية والسلام.',
+            image: createMediaArtworkUri('يوم النصر العراقي', '2026/12/10', 'الأخبار', 'victory'),
+            externalUrl: VICTORY_DAY_URL
+        };
+
+        const DEFAULT_MEDIA = [
+            VICTORY_DAY_NEWS_ITEM,
+            {
+                id: 'm-1',
+                title: 'إطلاق الرؤية الفكرية الرافدية لحركة إيرس الوطنية',
+                date: '2026/10/03',
+                category: 'news',
+                categoryName: 'الأخبار',
+                summary: 'انطلاقة شبابية وطنية مستقلة تضع الفكر والوعي وبناء المؤسسات في صدارة العمل العام.',
+                body: 'أعلنت حركة إيرس الوطنية انطلاقتها الفكرية والوطنية المستقلة لتعزيز الوعي المدني، وتمكين الشباب، وبناء مسار تنموي مستدام يرتكز على الكرامة وسيادة القانون.',
+                image: createMediaArtworkUri('إطلاق الرؤية الفكرية الرافدية لحركة إيرس الوطنية', '2026/10/03', 'الأخبار', 'news')
+            },
+            {
+                id: 'm-2',
+                title: 'بيان حول استقلالية القرار الوطني والتمويل الذاتي',
+                date: '2026/10/20',
+                category: 'statements',
+                categoryName: 'البيانات',
+                summary: 'تأكيد رسمي على أن استقلال الحركة ينبع من مساهمات أعضائها جميعاً وولائها للوطن.',
+                body: 'جددت حركة إيرس الوطنية تأكيدها على أن مصاريف الحركة وأنشطتها تأتي من أعضائها جميعاً، وأن قرارها الوطني مستقل بالكامل وخاضع للمصلحة العامة.',
+                image: createMediaArtworkUri('بيان حول استقلالية القرار الوطني والتمويل الذاتي', '2026/10/20', 'البيانات', 'statements')
+            },
+            {
+                id: 'm-3',
+                title: 'مبادرات شبابية وبيئية في المحافظات العراقية',
+                date: '2026/11/12',
+                category: 'field',
+                categoryName: 'الميدان',
+                summary: 'فرق شبابية تطوعية تنفذ أنشطة توعية بيئية ومجتمعية وترسخ روح التكافل.',
+                body: 'باشرت الفرق التطوعية التابعة للحركة تنفيذ سلسلة أنشطة ميدانية تركز على حماية البيئة والماء، ودعم المبادرات الشبابية والثقافية في المجتمع.',
+                image: createMediaArtworkUri('مبادرات شبابية وبيئية في المحافظات العراقية', '2026/11/12', 'الميدان', 'field')
+            }
+        ];
+
+        const DEFAULT_FOUNDER = { id: 'founder', name: 'أمجد كريم محمود', role: 'المؤسس-رئيس المجلس الوطني', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' };
+        const DEFAULT_LEADERS_4 = [
+            { id: 'l-1', name: '-', role: 'رئيس المكتب السياسي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-2', name: '-', role: 'الأمين العام', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-3', name: '-', role: 'رئيس الهيئة التنظيمية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-4', name: '-', role: 'نائب رئيس الحركة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' }
+        ];
+        const DEFAULT_COUNCIL_8 = [
+            { id: 'c-1', name: '-', role: 'مدير المركز الاعلامي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-2', name: '-', role: 'مدير الميدان', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-3', name: '-', role: 'مدير التخطيط الاستراتيجي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-4', name: '-', role: 'مدير العلاقات العامة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-5', name: '-', role: 'مدير الشؤون الشبابية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-6', name: '-', role: 'مدير الإعلام الرقمي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-7', name: '-', role: 'مدير التنمية المجتمعية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-8', name: '-', role: 'مدير المتابعة والتنسيق', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' }
+        ];
+
+        const IRIS_PILLARS = [
+            { id: 'mithaq', title: 'الميثاق', hint: 'لماذا الميثاق؟ وما الذي يرسخه في مسيرة الحركة؟', body: 'لماذا الميثاق؟ لأن العمل الوطني الجاد يحتاج إلى وثيقة مرجعية واضحة تحفظ الثوابت، وتضبط المسار، وتضمن التزام الجميع بالمبادئ والقيم التي قامت عليها الحركة منذ تأسيسها.' },
+            { id: 'watan', title: 'الوطن', hint: 'العراق بوصفه الهوية الجامعة والغاية العليا', body: 'الوطن هو الأرض والتاريخ والذاكرة والمستقبل المشترك لكل العراقيين. في حركة إيرس الوطنية، يُنظر إلى العراق كقيمة جامعة تتجاوز كل الانقسامات.' },
+            { id: 'aqida', title: 'العقيدة', hint: 'الإيمان الراسخ بالقيم الوطنية والإنسانية والأخلاقية', body: 'نعني بالعقيدة الإيمان الراسخ بالمبادئ والقيم التي تحكم سلوكنا الوطني: الكرامة والحرية، وقوة الشباب، والصدق والثبات.' },
+            { id: 'nasab', title: 'النسب', hint: 'الامتداد الحضاري والانتماء الأصيل لأرض الرافدين', body: 'نسبنا الوطني والحضاري يمتد إلى أرض الرافدين وتاريخها العريق، وإلى تضحيات الأجيال التي حافظت على كرامة هذا البلد.' }
+        ];
+
+        const WHO_IS_IRIS = [
+            { id: 'w1', title: 'من نحن', body: 'نحن حركة إيرس الوطنية؛ حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026.' },
+            { id: 'w2', title: 'لماذا تأسست حركة إيرس الوطنية', body: 'تأسست الحركة لإيجاد إطار وطني شبابي مستقل يجمع الطاقات الفاعلة ويعزز الوعي والمشاركة الإيجابية.' },
+            { id: 'w3', title: 'ما الذي نسعى إليه', body: 'نسعى إلى بناء واقع أفضل يرتكز على سيادة القانون، التنمية المستدامة، وتمكين الشباب والمرأة.' },
+            { id: 'w4', title: 'بماذا نؤمن', body: 'نؤمن بأن العراق يستحق الأفضل دائماً، وبأن الشباب هم صُنّاع الغد.' },
+            { id: 'w5', title: 'حكاية إيرس', body: 'بدأت حكاية إيرس من فكرة ونواة حملها المؤسس أمجد كريم محمود، لتبقى الحرية إرثاً حقيقياً لا حلماً للأجيال.' }
+        ];
+
+        const DIRECTIVES_15 = [
+            { group: 'أولاً: الهوية والرمز والاستقلالية (1 — 3)', items: [
+                { n: 1, title: 'لماذا شمس سيدة الشمس آيا والحاكمات الرافديات؟', body: 'استلهمنا رمز الشمس المشرقة من إرث الرافدين العريق ومن سيدة الشمس آيا بوصفها حاكمة بابلية ارتبط اسمها بالعدل والضياء.' },
+                { n: 2, title: 'لماذا نهضة فكرية رافدية؟', body: 'لأن العراق وبلاد الرافدين نهضا بالفكر العميق والعلم والوعي الحضاري المتجذر في أرض صنعت الكتابة والقانون.' },
+                { n: 3, title: 'كيف نحمي استقلالية القرار الوطني؟', body: 'نحمي استقلالية القرار من خلال التمويل الذاتي من الأعضاء جميعاً والشفافية المؤسسية.' }
+            ]},
+            { group: 'ثانياً: الدولة والقانون والعمل المدني (4 — 6)', items: [
+                { n: 4, title: 'ما دور الشباب في بناء الدولة والمؤسسات؟', body: 'الشباب هم العمود الفقري لأي تحول حقيقي عبر التخطيط والكفاءة والرقابة البناءة.' },
+                { n: 5, title: 'لماذا نتمسك بالعمل السلمي والمدني المنظم؟', body: 'لأن البناء المستدام لا يتحقق إلا عبر الحوار المسؤول واحترام القانون.' },
+                { n: 6, title: 'كيف نرسخ الشفافية والنزاهة في الأداء؟', body: 'بجعل الوضوح قاعدة ثابتة في القرار والخطاب والعمل التنظيمي.' }
+            ]},
+            { group: 'ثالثاً: الكرامة والعدالة والوعي المجتمعي (7 — 9)', items: [
+                { n: 7, title: 'كيف نصون كرامة المواطن ونعزز العدالة الاجتماعية؟', body: 'من خلال الدفاع عن تكافؤ الفرص واحترام حقوق الإنسان.' },
+                { n: 8, title: 'لماذا نولي الوعي الثقافي والفكري أولوية؟', body: 'لأن الوعي المستنير هو الحصن الأول أمام التضليل والانقسام.' },
+                { n: 9, title: 'كيف نربط الأصالة بالانفتاح المعرفي الحديث؟', body: 'نعتز بجذورنا الرافدية وننفتح على العلوم الحديثة بروح نقدية واعية.' }
+            ]},
+            { group: 'رابعاً: التنمية والبيئة والتكافل (10 — 12)', items: [
+                { n: 10, title: 'ما رؤيتنا للتنمية الاقتصادية المستدامة؟', body: 'مسار إنتاجي متوازن يدعم المبادرات الشابة والكفاءات المحلية.' },
+                { n: 11, title: 'لماذا تُعد حماية البيئة والماء واجباً وطنياً؟', body: 'لأن الأرض والماء والمناخ هي شريان الحياة ومستقبل الأبناء.' },
+                { n: 12, title: 'كيف نقوي التكافل والتضامن بين أبناء المجتمع؟', body: 'عبر المبادرات الاجتماعية والخدمية والإنسانية.' }
+            ]},
+            { group: 'خامساً: الرؤية بعيدة المدى وإرث الأجيال (13 — 15)', items: [
+                { n: 13, title: 'لماذا نفضل التخطيط بعيد المدى على الحلول المؤقتة؟', body: 'لأن التخطيط الاستراتيجي يبني قواعد متينة قادرة على الصمود.' },
+                { n: 14, title: 'ما أهمية الذوق العام والأخلاق في الخطاب الوطني؟', body: 'الخطاب الراقي يعكس نضج الفكرة واحترام الجمهور.' },
+                { n: 15, title: 'لماذا الحرية إرث لا حلماً للأجيال؟', body: 'لأن الحرية والكرامة يجب أن تتحولا بالعمل والوعي إلى إرث راسخ.' }
+            ]}
+        ];
+
+        const FAQS_15 = [
+            { group: 'أولاً: التأسيس والقيادة والمستشار القانوني', items: [
+                { n: 1, q: 'من هو مؤسس حركة إيرس الوطنية؟', a: 'مؤسس حركة إيرس الوطنية ورئيس المجلس الوطني هو أمجد كريم محمود.' },
+                { n: 2, q: 'متى تأسست حركة إيرس الوطنية؟', a: 'تأسست حركة إيرس الوطنية في 3 تشرين الأول 2026.' },
+                { n: 3, q: 'من هو المستشار القانوني لحركة إيرس الوطنية؟', a: 'المستشار القانوني لحركة إيرس الوطنية هو جعفر كرار البحراني.' },
+                { n: 4, q: 'ما هي طبيعة حركة إيرس الوطنية؟', a: 'حركة شبابية وطنية مستقلة تؤمن بالعمل المدني السلمي وسيادة القانون.' },
+                { n: 5, q: 'ما قصة الشعار المستلهم من سيدة الشمس آيا؟', a: 'يستلهم الشعار رمز الشمس المشرقة من سيدة الشمس آيا رمز العدل والضياء في وادي الرافدين.' }
+            ]},
+            { group: 'ثانياً: المصاريف والمواقف والشفافية', items: [
+                { n: 6, q: 'من أين تأتي مصاريف الحركة وتمويل أنشطتها؟', a: 'المصاريف من عندنا نحن الأعضاء جميعاً حفاظاً على استقلاليتها.' },
+                { n: 7, q: 'كيف تحدد حركة إيرس الوطنية مواقفها؟', a: 'بناءً على المصلحة الوطنية العليا ومبادئها الفكرية ومؤسساتها التنظيمية.' },
+                { n: 8, q: 'هل تشارك الحركة في المبادرات المجتمعية والخدمية؟', a: 'نعم، تولي الحركة اهتماماً كبيراً بالمبادرات الشبابية والبيئية والمجتمعية.' },
+                { n: 9, q: 'كيف يتم الحفاظ على استقلال قرار الحركة؟', a: 'من خلال الاعتماد الذاتي للأعضاء والالتزام بالنظام الداخلي.' },
+                { n: 10, q: 'أين تُنشر بيانات الحركة ومواقفها الرسمية؟', a: 'عبر صفحة المركز الإعلامي المستقلة في الموقع.' }
+            ]},
+            { group: 'ثالثاً: العضوية والمشاركة', items: [
+                { n: 11, q: 'كيف يمكنني الانضمام إلى حركة إيرس الوطنية؟', a: 'عبر الضغط على "انضم معنا" في القائمة الجانبية أو الصفحة الرئيسية.' },
+                { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يُحفظ الطلب في ملفك المحلي ويمكنك متابعته.' },
+                { n: 13, q: 'متى تظهر هوية الحركة وشارة عضو معتمد؟', a: 'عند قبول الطلب واعتماده.' },
+                { n: 14, q: 'هل يوجد دليل قانوني يوضح إطار عمل الحركة؟', a: 'نعم، صفحة "الدليل القانوني" تضم 7 محاور دستورية وقانونية.' },
+                { n: 15, q: 'كيف يمكن تثبيت الموقع كتطبيق باسم "إيرس"؟', a: 'من أسفل القائمة الجانبية اختر تثبيت التطبيق للآيفون أو الأندرويد.' }
+            ]}
+        ];
+
+        const LEGAL_7 = [
+            { num: 1, title: 'حرية التعبير', lawRef: 'الدستور العراقي لعام 2005 — المادة (38 / أولاً)', summary: 'كفالة حرية التعبير عن الرأي بكل الوسائل بما لا يخل بالنظام العام.', detail: 'يكفل الدستور العراقي حرية التعبير عن الرأي باعتبارها ركيزة أساسية في الحياة المدنية.' },
+            { num: 2, title: 'الآداب والذوق العام', lawRef: 'الدستور العراقي لعام 2005 — المواد (37 و38)', summary: 'الالتزام بالآداب العامة وصون الذوق العام واحترام كرامة المواطنين.', detail: 'تؤكد المبادئ القانونية على احترام الذوق العام وكرامة الإنسان في كل نشاط عام.' },
+            { num: 3, title: 'حرية التفكير', lawRef: 'الدستور العراقي لعام 2005 — المادة (42)', summary: 'حرية الفكر والضمير والبحث العلمي وطرح الرؤى الفكرية بمسؤولية.', detail: 'تستند النهضة الفكرية إلى حرية التفكير والاجتهاد البنّاء ضمن الأطر الدستورية.' },
+            { num: 4, title: 'دعم المجتمع والمنظمات غير الحكومية', lawRef: 'الدستور العراقي — المادة (45) وقانون رقم (12) لسنة 2010', summary: 'تنظيم عمل منظمات المجتمع المدني وتعزيز المبادرات التطوعية.', detail: 'ينظم القانون عمل المنظمات المدنية لدعم المجتمع وخدمة الصالح العام.' },
+            { num: 5, title: 'المنظمات الحكومية', lawRef: 'الدستور العراقي — أحكام السلطات والمؤسسات العامة', summary: 'إطار عمل المؤسسات والهيئات الحكومية وخدمة المواطنين.', detail: 'تحرص الحركة على احترام الأطر المؤسسية وتعزيز ثقافة الإصلاح والخدمة.' },
+            { num: 6, title: 'حق تأسيس الحركة للمواطنين', lawRef: 'الدستور العراقي لعام 2005 — المادة (39 / أولاً)', summary: 'حق المواطنين في تأسيس الجمعيات والكيانات والانضمام إليها.', detail: 'تكفل المادة (39) حق المواطنين في تأسيس الكيانات والجمعيات والانضمام إليها.' },
+            { num: 7, title: 'المعاهدات الدولية والمصادر الرسمية', lawRef: 'الدستور العراقي — المادة (8) وجريدة الوقائع العراقية', summary: 'الاستناد إلى النصوص الدستورية والتشريعات المنشورة رسمياً.', detail: 'تُستمد المرجعية القانونية من الدستور والقوانين المنشورة في جريدة الوقائع العراقية.' }
+        ];
+
+        const SIGNATURE_STEPS_3 = [
+            { step: 1, title: '1. رسم قرص الشمس الصاعدة وأشعتها الثمانية', detail: 'ابدأ برسم قوس الشمس الصاعدة في المنتصف ثم أضف الأشعة الممتدة حوله.' },
+            { step: 2, title: '2. رسم المنحنى السفلي المتصل', detail: 'انزل من قاعدة الشمس نحو اليسار لتكوين التموج الانسيابي.' },
+            { step: 3, title: '3. سحب الخط التوقيعي الطويل نحو اليمين', detail: 'أكمل القوس الدائري على اليسار ثم مدّ الخط التوقيعي نحو اليمين.' }
+        ];
+
+        const IPHONE_STEPS_3 = [
+            { step: 1, title: 'الخطوة الأولى: فتح الموقع عبر متصفح سفاري (Safari) والضغط على زر المشاركة', detail: 'افتح رابط الموقع باستخدام Safari ثم اضغط على أيقونة المشاركة.' },
+            { step: 2, title: 'الخطوة الثانية: اختيار "إضافة إلى الشاشة الرئيسية"', detail: 'اختر "إضافة إلى الشاشة الرئيسية" وستجد اسم التطبيق جاهزاً باسم "إيرس".' },
+            { step: 3, title: 'الخطوة الثالثة: تأكيد الإضافة باسم "إيرس"', detail: 'اضغط على "إضافة" لتظهر أيقونة التطبيق على شاشة الآيفون.' }
+        ];
+
+        const ANDROID_STEPS_3 = [
+            { step: 1, title: 'الخطوة الأولى: فتح الموقع في متصفح كروم والضغط على القائمة', detail: 'افتح رابط الموقع عبر Chrome ثم اضغط على زر القائمة (⋮).' },
+            { step: 2, title: 'الخطوة الثانية: اختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"', detail: 'اختر تثبيت التطبيق ليظهر الاسم المختصر باسم "إيرس".' },
+            { step: 3, title: 'الخطوة الثالثة: تأكيد التثبيت باسم "إيرس"', detail: 'اضغط على "تثبيت" لإضافة أيقونة التطبيق إلى هاتفك.' }
+        ];
+
+        const I18N = {
+            ar: {
+                brandName: 'حركة إيرس الوطنية', heroMotto: 'نهضة فكرية رافدية',
+                heroDesc: 'حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، لبناء عراق حر ومزدهر.',
+                navHome: 'الرئيسية', navAbout: 'من نحن', navDiscover: 'تعرف على الحركة', navMedia: 'المركز الإعلامي',
+                navStructure: 'هيكلة الحركة', navLegal: 'الدليل القانوني', navProgram: 'البرنامج الوطني',
+                navContact: 'تواصل معنا', navJoin: 'انضم معنا', navIphone: 'تثبيت التطبيق للآيفون',
+                navAndroid: 'تثبيت التطبيق للأندرويد', replayIntro: 'إعادة عرض الافتتاحية',
+                androidInstallAction: 'تثبيت التطبيق الآن', androidInstalledBadge: 'التطبيق مثبت مسبقاً على هذا الجهاز',
+                androidPromptQuestion: 'هل تريد تثبيت تطبيق "إيرس"؟',
+                androidPromptDesc: 'سيتم تثبيت التطبيق باسم "إيرس" مع شعار حركة إيرس الوطنية مباشرة على جهازك.',
+                androidConfirmBtn: 'تثبيت', androidCancelBtn: 'إلغاء',
+                androidFallbackReason: 'لم يُرسل المتصفح نافذة التثبيت التلقائية بعد. اتبع الخطوات أدناه:',
+                androidInstalledToast: 'تم تثبيت تطبيق "إيرس" بنجاح!', androidDismissedToast: 'تم إلغاء تثبيت التطبيق.',
+                langToggle: 'EN', mediaTitle: 'المركز الإعلامي والأخبار',
+                mediaSub: 'منصة إعلامية حية مع تنقل سلس بين الأخبار والبيانات والميدان',
+                openMediaBtn: 'فتح المركز الإعلامي', originalPostBtn: 'المنشور الأصلي',
+                prevBtn: 'السابق', nextBtn: 'التالي',
+                footerMotto: 'لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ',
+                unknownPhoto: 'صورة مجهولة', bioLabel: 'نبذة', tasksLabel: 'المهام', noBio: 'لم تُنشر نبذة',
+                replaySigBtn: 'إعادة رسم التوقيع', sigStepsBtn: 'خطوات التوقيع', founderSigBtn: 'توقيع المؤسس',
+                founderName: 'أمجد كريم محمود'
+            },
+            en: {
+                brandName: 'Iris National Movement', heroMotto: 'Mesopotamian Intellectual Renaissance',
+                heroDesc: 'An independent national youth movement founded on October 3, 2026, for a free and prosperous Iraq.',
+                navHome: 'Home', navAbout: 'About Us', navDiscover: 'Discover the Movement', navMedia: 'Media Center',
+                navStructure: 'Movement Structure', navLegal: 'Legal Guide', navProgram: 'National Program',
+                navContact: 'Contact Us', navJoin: 'Join Us', navIphone: 'Install App for iPhone',
+                navAndroid: 'Install App for Android', replayIntro: 'Replay Intro',
+                androidInstallAction: 'Install App Now', androidInstalledBadge: 'App is already installed on this device',
+                androidPromptQuestion: 'Do you want to install the "Iris" app?',
+                androidPromptDesc: 'The app will be installed under the name "Iris" with the movement sun emblem directly on your device.',
+                androidConfirmBtn: 'Install', androidCancelBtn: 'Cancel',
+                androidFallbackReason: 'The browser has not exposed its native install prompt yet. Follow these steps:',
+                androidInstalledToast: '"Iris" app installed successfully!', androidDismissedToast: 'App installation cancelled.',
+                langToggle: 'عربي', mediaTitle: 'Media Center & News',
+                mediaSub: 'Live editorial media stage with smooth transitions across news, statements, and field dispatches',
+                openMediaBtn: 'Open Media Center', originalPostBtn: 'Original Post',
+                prevBtn: 'Previous', nextBtn: 'Next',
+                footerMotto: 'May Freedom Remain a Legacy, Not Merely a Dream for Generations',
+                unknownPhoto: 'Anonymous Photo', bioLabel: 'Bio', tasksLabel: 'Responsibilities', noBio: 'No bio published yet',
+                replaySigBtn: 'Replay Signature', sigStepsBtn: 'Signature Steps', founderSigBtn: "Founder's Signature",
+                founderName: 'Amjad Kareem Mahmood'
+            }
+        };
+
+        function t(key) {
+            return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+        }
+
+        function buildInstagramIconSvg(className = 'w-4 h-4') {
+            return `<svg class="${className} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const textEl = document.getElementById('toast-text');
+            if (!box || !textEl) return;
+            textEl.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        /* =====================================================================
+         * 2. Sun Star Emblem SVG, Canvas PNG Icon & Signature SVG
+         * ===================================================================== */
+        function buildSunStarMarkup(options = {}) {
+            const { className = 'w-10 h-10', animateOnce = false, seed = 0, strokeWidth = 3.2 } = options;
+            const rays = [];
+            for (let i = 0; i < 8; i++) {
+                const angleDeg = i * 45;
+                const animCls = animateOnce ? 'sun-draw-once' : '';
+                const styleAttr = animateOnce ? `style="--sun-dash: 180; --sun-dur: 0.85s; --sun-delay: ${(i * 0.05).toFixed(2)}s;"` : '';
+                if (i % 2 === 0) {
+                    rays.push(`<g transform="rotate(${angleDeg} 100 100)"><path class="${animCls}" ${styleAttr} d="M100 8 L108 66 L100 72 L92 66 Z M100 24 L104 64 L96 64 Z" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
+                } else {
+                    rays.push(`<g transform="rotate(${angleDeg} 100 100)"><path class="${animCls}" ${styleAttr} d="M100 68 C92 56, 108 44, 98 32 C93 26, 98 20, 102 18 C99 26, 107 34, 103 46 C100 54, 106 60, 100 68 Z" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round"/></g>`);
+                }
+            }
+            const outerRingCls = animateOnce ? 'sun-draw-once' : '';
+            const outerRingStyle = animateOnce ? `style="--sun-dash: 220; --sun-dur: 0.9s; --sun-delay: 0.3s;"` : '';
+            const innerRingCls = animateOnce ? 'sun-draw-once' : '';
+            const innerRingStyle = animateOnce ? `style="--sun-dash: 150; --sun-dur: 0.75s; --sun-delay: 0.48s;"` : '';
+
+            return `<svg data-sun-seed="${seed}" class="${className} select-none" viewBox="0 0 200 200" fill="none" aria-label="Sun Emblem"><g class="iris-sun-rays">${rays.join('')}</g><circle class="${outerRingCls}" ${outerRingStyle} cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${strokeWidth + 0.8}" stroke-linecap="round"/><circle class="${innerRingCls}" ${innerRingStyle} cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${strokeWidth * 0.85}" stroke-linecap="round"/></svg>`;
+        }
+
+        const pngIconCache = new Map();
+        function generateSunEmblemPngDataUri(size = 512) {
+            const key = String(size);
+            if (pngIconCache.has(key)) return pngIconCache.get(key);
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+                const grad = ctx.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#231959');
+                grad.addColorStop(0.55, '#4A34B5');
+                grad.addColorStop(1, '#7556F0');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, size, size);
+                ctx.save();
+                ctx.translate(size / 2, size / 2);
+                ctx.scale(size / 200, size / 200);
+                ctx.translate(-100, -100);
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                for (let i = 0; i < 8; i++) {
+                    ctx.save();
+                    ctx.translate(100, 100);
+                    ctx.rotate((i * 45 * Math.PI) / 180);
+                    ctx.translate(-100, -100);
+                    const p = new Path2D();
+                    if (i % 2 === 0) {
+                        p.moveTo(100, 8); p.lineTo(108, 66); p.lineTo(100, 72); p.lineTo(92, 66); p.closePath();
+                    } else {
+                        p.moveTo(100, 68); p.bezierCurveTo(92, 56, 108, 44, 98, 32); p.bezierCurveTo(93, 26, 98, 20, 102, 18);
+                        p.bezierCurveTo(99, 26, 107, 34, 103, 46); p.bezierCurveTo(100, 54, 106, 60, 100, 68);
+                    }
+                    ctx.lineWidth = 3.6;
+                    ctx.stroke(p);
+                    ctx.restore();
+                }
+                ctx.beginPath(); ctx.arc(100, 100, 32, 0, Math.PI * 2); ctx.lineWidth = 4.2; ctx.stroke();
+                ctx.beginPath(); ctx.arc(100, 100, 22, 0, Math.PI * 2); ctx.lineWidth = 3.0; ctx.stroke();
+                ctx.restore();
+                const uri = canvas.toDataURL('image/png');
+                pngIconCache.set(key, uri);
+                return uri;
+            } catch (err) { return ''; }
+        }
+
+        function renderStaticSunEmblems() {
+            const introHost = document.getElementById('intro-sun-host');
+            const headerHost = document.getElementById('header-sun-host');
+            const sidebarHost = document.getElementById('sidebar-sun-host');
+            const footerHost = document.getElementById('footer-sun-host');
+            if (introHost) introHost.innerHTML = buildSunStarMarkup({ className: 'w-7 h-7', strokeWidth: 3.5 });
+            if (headerHost) headerHost.innerHTML = buildSunStarMarkup({ className: 'w-9 h-9', strokeWidth: 3.4 });
+            if (sidebarHost) sidebarHost.innerHTML = buildSunStarMarkup({ className: 'w-6 h-6', strokeWidth: 3.5 });
+            if (footerHost) footerHost.innerHTML = buildSunStarMarkup({ className: 'w-6 h-6', strokeWidth: 3.4 });
+        }
+
+        function buildSignatureSvgMarkup(idSuffix = 'main', animateOnce = true) {
+            const c1 = animateOnce ? 'sig-draw-once' : '';
+            const c2 = animateOnce ? 'sig-draw-once' : '';
+            const c3 = animateOnce ? 'sig-draw-once' : '';
+            return `<svg id="iris-sig-svg-${idSuffix}" class="w-full max-w-2xl h-44 sm:h-56 mx-auto select-none text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.45)]" viewBox="0 0 900 320" fill="none" aria-label="Signature">
+                <path class="${c1}" style="--sig-dash: 320; --sig-dur: 0.85s; --sig-delay: 0.05s;" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M362 152 A48 48 0 0 1 458 152 M410 104 L410 58 L415 104 M388 110 L372 82 L393 107 M371 124 L344 108 L374 119 M363 140 L330 134 L364 136 M432 110 L448 82 L427 107 M449 124 L476 108 L446 119 M457 140 L490 134 L456 136"/>
+                <path class="${c2}" style="--sig-dash: 260; --sig-dur: 0.8s; --sig-delay: 0.5s;" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M398 158 C372 178, 342 204, 326 226 C352 214, 378 196, 404 182"/>
+                <path class="${c3}" style="--sig-dash: 1150; --sig-dur: 1.25s; --sig-delay: 0.95s;" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M362 152 C310 156, 205 178, 198 198 C192 214, 248 214, 305 198 C355 184, 395 166, 422 162 C405 182, 386 202, 376 218 C396 206, 418 192, 436 184 C448 179, 452 192, 466 190 C482 188, 496 176, 514 180 C528 183, 536 190, 558 186 C615 176, 710 158, 795 148"/>
+            </svg>`;
+        }
+
+        function replaySignatureAnimation() {
+            state.sigAnimSeed += 1;
+            const host = document.getElementById('iris-signature-svg-host');
+            if (host) host.innerHTML = buildSignatureSvgMarkup('live-' + state.sigAnimSeed, true);
+        }
+
+        /* =====================================================================
+         * 3. Data Store & Batched Non-Lagging Render Engine (Preserved Keys)
+         * ===================================================================== */
+        const STORAGE_STRUCTURE_KEY = 'iris_live_v4_structure';
+        const STORAGE_MEDIA_KEY = 'iris_live_v5_media';
+        const STORAGE_JOIN_KEY = 'iris_live_v1_join_draft';
+        const STORAGE_ANDROID_INSTALLED_KEY = 'iris_android_app_installed_v1';
+        const STORAGE_ATMOSPHERE_KEY = 'iris_v7_atmosphere_prefs';
+
+        const savedAtmosphere = safeReadJson(STORAGE_ATMOSPHERE_KEY, {
+            snowEnabled: true,
+            sparkleEnabled: true,
+            audioEnabled: false,
+            comfortReading: false
+        });
+        }
+
+        function loadSavedMedia() {
+            const raw = safeReadJson(STORAGE_MEDIA_KEY, null);
+            const normalized = normalizeMediaList(raw);
+            safeWriteJson(STORAGE_MEDIA_KEY, normalized);
+            return normalized;
+        }
+
+        const state = {
+            lang: (function() { try { return localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar'; } catch(e) { return 'ar'; } })(),
+            theme: (function() { try { return localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark'; } catch(e) { return 'dark'; } })(),
+            route: 'home',
+            homeSunSeed: 1,
+            homeSigSeed: 1,
+            mediaTab: 'all',
+            slideIndex: 0,
+            slideMotionSeed: 1,
+            programTab: 'directives',
+            homeDrawer: null,
+            sigPanel: null,
+            sigAnimSeed: 1,
+            openAccordions: { 'ios-1': true, 'and-1': true },
+            structure: loadStructureData(),
+            mediaList: loadSavedMedia(),
+            atmosphere: {
+                snowEnabled: savedAtmosphere.snowEnabled !== false,
+                sparkleEnabled: savedAtmosphere.sparkleEnabled !== false,
+                audioEnabled: Boolean(savedAtmosphere.audioEnabled),
+                comfortReading: Boolean(savedAtmosphere.comfortReading)
+            },
+            joinDraft: safeReadJson(STORAGE_JOIN_KEY, { fullName: '', governorate: 'بغداد', ageGroup: '18 - 25', track: 'المبادرات الشبابية والبيئية', motivation: '', pledgeAccepted: true, submittedAt: '' }),
+            isAppInstalled: false,
+            installPromptReady: false
+        };
+
+        function persistAtmospherePrefs() {
+            safeWriteJson(STORAGE_ATMOSPHERE_KEY, state.atmosphere);
+            syncAtmosphereUI();
+        }
+
+        function syncAtmosphereUI() {
+            const snowCanvas = document.getElementById('snowCanvas');
+            const sparkleCanvas = document.getElementById('sparkleCanvas');
+            if (snowCanvas) snowCanvas.style.opacity = state.atmosphere.snowEnabled ? '1' : '0';
+            if (sparkleCanvas) sparkleCanvas.style.opacity = state.atmosphere.sparkleEnabled ? '0.55' : '0';
+
+            const snowStatus = document.getElementById('sidebar-snow-status');
+            const sparkleStatus = document.getElementById('sidebar-sparkle-status');
+            const audioLabel = document.getElementById('sidebar-audio-label');
+            const footerSnow = document.getElementById('footer-snow-label');
+            const footerAudio = document.getElementById('footer-audio-label');
+
+            if (snowStatus) snowStatus.textContent = state.atmosphere.snowEnabled ? 'مفعل' : 'متوقف';
+            if (sparkleStatus) sparkleStatus.textContent = state.atmosphere.sparkleEnabled ? 'مفعل' : 'متوقف';
+            if (audioLabel) audioLabel.textContent = state.atmosphere.audioEnabled ? 'الصوت: مفعل' : 'الصوت: مغلق';
+            if (footerSnow) footerSnow.textContent = state.atmosphere.snowEnabled ? 'الثلج: مفعل' : 'الثلج: متوقف';
+            if (footerAudio) footerAudio.textContent = state.atmosphere.audioEnabled ? 'الصوت: مفعل' : 'الصوت: مغلق';
+        }
+
+        function playSubtleChime(freq = 528, duration = 0.14) {
+            if (!state.atmosphere.audioEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.001, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration + 0.02);
+                setTimeout(() => ctx.close().catch(() => {}), 300);
+            } catch (err) {}
+        }
+
+        function toggleSnowSetting() {
+            state.atmosphere.snowEnabled = !state.atmosphere.snowEnabled;
+            persistAtmospherePrefs();
+            playSubtleChime(440, 0.1);
+            showToast(state.atmosphere.snowEnabled ? 'تم تشغيل تساقط الثلوج.' : 'تم إيقاف تساقط الثلوج.');
+        }
+
+        function toggleSparkleSetting() {
+            state.atmosphere.sparkleEnabled = !state.atmosphere.sparkleEnabled;
+            persistAtmospherePrefs();
+            playSubtleChime(587, 0.1);
+            showToast(state.atmosphere.sparkleEnabled ? 'تم تشغيل البريق المحيطي.' : 'تم إيقاف البريق المحيطي.');
+        }
+
+        function toggleAudioSetting() {
+            state.atmosphere.audioEnabled = !state.atmosphere.audioEnabled;
+            persistAtmospherePrefs();
+            if (state.atmosphere.audioEnabled) playSubtleChime(660, 0.18);
+            showToast(state.atmosphere.audioEnabled ? 'تم تفعيل الصوت الخفيف.' : 'تم إغلاق الصوت.');
+        }
+
+        function toggleComfortReading() {
+            state.atmosphere.comfortReading = !state.atmosphere.comfortReading;
+            persistAtmospherePrefs();
+            scheduleRender();
+        }
+
+        function updateReadingProgress() {
+            const bar = document.getElementById('reading-progress-bar');
+            if (!bar) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+            bar.style.width = pct.toFixed(1) + '%';
+        }
+
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+                try {
+                    promptEvent.prompt();
+                    const choice = await promptEvent.userChoice;
+                    if (choice && choice.outcome === 'accepted') {
+                        state.isAppInstalled = true; safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true); showToast(t('androidInstalledToast'));
+                    } else showToast(t('androidDismissedToast'));
+                } catch (err) { openAndroidInstallModal(); }
+                scheduleRender();
+                return;
+            }
+            if (!fromModalConfirm) { openAndroidInstallModal(); return; }
+            closeAndroidInstallModal();
+            state.isAppInstalled = true; safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
+            showToast(t('androidInstalledToast'));
+            if (state.route !== 'android-install') navigateTo('android-install'); else scheduleRender();
+        }
+
+        function confirmAndroidInstallFromModal() { triggerAndroidInstallPrompt(true); }
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const moon = document.getElementById('theme-icon-moon');
+            const sun = document.getElementById('theme-icon-sun');
+            if (moon && sun) {
+                moon.classList.toggle('hidden', state.theme !== 'dark');
+                sun.classList.toggle('hidden', state.theme === 'dark');
+            }
+            syncAppInstallTitle();
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('iris_v7_theme', state.theme); } catch(e) {}
+            applyTheme();
+        }
+
+        function applyLanguageDirection() {
+            const isEn = state.lang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'ar';
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+            document.getElementById('brand-title-text').textContent = t('brandName');
+            document.getElementById('sidebar-brand').textContent = t('brandName');
+            document.getElementById('lang-btn-label').textContent = t('langToggle');
+            document.getElementById('sidebar-replay-intro-label').textContent = t('replayIntro');
+            document.getElementById('sidebar-iphone-label').textContent = t('navIphone');
+            document.getElementById('sidebar-android-label').textContent = t('navAndroid');
+            document.getElementById('footer-motto').textContent = t('footerMotto');
+            syncAppInstallTitle();
+            renderSidebarLinks();
+        }
+
+        function toggleLanguage() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            try { localStorage.setItem('iris_v7_lang', state.lang); } catch(e) {}
+            applyLanguageDirection();
+            scheduleRender();
+        }
+
+        /* =====================================================================
+         * 5. Sidebar & Page Routing
+         * ===================================================================== */
+        function openSidebar() {
+            document.getElementById('sidebar-overlay').classList.remove('hidden');
+            const panel = document.getElementById('sidebar-panel');
+            panel.classList.remove('translate-x-full');
+            panel.setAttribute('data-open', 'true');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            const panel = document.getElementById('sidebar-panel');
+            panel.classList.add('translate-x-full');
+            panel.setAttribute('data-open', 'false');
+        }
+
+        function sidebarNavigate(route) {
+            closeSidebar();
+            if (route === 'android-install') { triggerAndroidInstallPrompt(false); return; }
+            navigateTo(route);
+        }
+
+        function renderSidebarLinks() {
+            const nav = document.getElementById('sidebar-nav-links');
+            if (!nav) return;
+            const links = [
+                { id: 'home', label: t('navHome') },
+                { id: 'about', label: t('navAbout') },
+                { id: 'program', label: t('navProgram') },
+                { id: 'structure', label: t('navStructure') },
+                { id: 'media', label: t('navMedia') },
+                { id: 'legal', label: t('navLegal') },
+                { id: 'contact', label: t('navContact') },
+                { id: 'join', label: t('navJoin'), highlight: true }
+            ];
+            nav.innerHTML = links.map(item => {
+                const isActive = state.route === item.id;
+                return `<button type="button" onclick="sidebarNavigate('${item.id}')" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${isActive ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-indigo-800 dark:text-violet-200 hover:border-violet-400' : 'hover:bg-violet-500/15'}"><span>${item.label}</span><span class="text-xs opacity-75">${state.lang === 'ar' ? '←' : '→'}</span></button>`;
+            }).join('');
+        }
+
+        function navigateTo(route, options = {}) {
+            const isStandaloneFileOrigin = window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+            if (route === 'join' && isStandaloneFileOrigin && !isSandboxedPreviewEnvironment() && !options.forcePreviewSandbox) {
+                window.location.href = JOIN_FORM_TARGET_FILE;
+                return;
+            }
+            state.route = route;
+            if (route === 'home') { state.homeSunSeed += 1; state.homeSigSeed += 1; }
+            if (route === 'media') { state.mediaTab = 'all'; state.slideIndex = 0; }
+            renderSidebarLinks();
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPage() {
+            const root = document.getElementById('main-content');
+            if (!root) return;
+            if (autoSlideTimer) { clearInterval(autoSlideTimer); autoSlideTimer = null; }
+            switch (state.route) {
+                case 'home': root.innerHTML = renderHomePage(); startMediaAutoSlide(); break;
+                case 'about':
+                case 'discover': root.innerHTML = renderCombinedAboutDiscoverPage(state.route); break;
+                case 'media': root.innerHTML = renderMediaCenterPage(); break;
+                case 'structure': root.innerHTML = renderStructurePage(); break;
+                case 'legal': root.innerHTML = renderLegalPage(); break;
+                case 'program': root.innerHTML = renderNationalProgramPage(); break;
+                case 'iphone-install': root.innerHTML = renderIphoneInstallPage(); break;
+                case 'android-install': root.innerHTML = renderAndroidInstallPage(); break;
+                case 'contact': root.innerHTML = renderContactPage(); break;
+                case 'join': root.innerHTML = renderJoinPreviewSandboxPage(); break;
+                default: root.innerHTML = renderHomePage();
+            }
+        }
+
+        /* =====================================================================
+         * 6. Home Page & Broadcast Media Center Showcase
+         * ===================================================================== */
+        function renderHomePage() {
+            const slides = state.mediaList;
+            const activeIdx = slides.length > 0 ? (state.slideIndex % slides.length) : 0;
+            const currentSlide = slides.length > 0 ? slides[activeIdx] : null;
+            const isDirOpen = state.homeDrawer === 'directives';
+            const isFaqOpen = state.homeDrawer === 'faq';
+            const quickCategories = [
+                { id: 'all', label: state.lang === 'en' ? 'All Feed' : 'كل البث' },
+                { id: 'news', label: state.lang === 'en' ? 'News' : 'الأخبار' },
+                { id: 'statements', label: state.lang === 'en' ? 'Statements' : 'البيانات' },
+                { id: 'field', label: state.lang === 'en' ? 'Field' : 'الميدان' }
+            ];
+
+            return `
+            <section class="hero-backdrop pt-8 pb-10">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-view">
+                    <div class="flex flex-col items-center justify-center mb-6">
+                        <div class="iris-hero-sun-stage">
+                            <span class="iris-hero-orbit" aria-hidden="true"><span class="iris-celestial iris-celestial-sun"></span><span class="iris-celestial iris-celestial-moon"></span></span>
+                            <span class="iris-hero-halo" aria-hidden="true"></span>
+                            ${buildSunStarMarkup({ className: 'iris-hero-emblem w-48 h-48 sm:w-60 sm:h-60 text-indigo-900 dark:text-white', animateOnce: true, seed: state.homeSunSeed, strokeWidth: 3.1 })}
+                        </div>
+                        <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-violet-200">${t('heroMotto')}</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3">${t('brandName')}</h1>
+                    <p class="text-sm sm:text-lg text-sec max-w-2xl mx-auto leading-relaxed mb-6">${t('heroDesc')}</p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                        <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">${t('navJoin')}</button>
+                        <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-2xl theme-surface hover:border-violet-400 text-sm font-bold text-sec">${t('navDiscover')}</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isFaqOpen ? 'ring-2 ring-violet-400' : ''}">
+                            <span class="text-xs sm:text-lg font-black">${t('navFaq')}</span>
+                            <span class="text-[10px] sm:text-xs text-mut">15 سؤالاً وجواباً</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-indigo-800 dark:text-violet-200">${isFaqOpen ? '▲' : '▼'}</span>
+                        </button>
+                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-violet-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isDirOpen ? 'ring-2 ring-violet-400' : ''}">
+                            <span class="text-xs sm:text-lg font-black">${t('navDirectives')}</span>
+                            <span class="text-[10px] sm:text-xs text-mut">15 توجيهاً فكرياً</span>
+                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-indigo-800 dark:text-violet-200">${isDirOpen ? '▲' : '▼'}</span>
+                        </button>
+                    </div>
+
+                    <div id="collapse-home-faq" class="sandana-collapse ${isFaqOpen ? 'open' : ''} mt-4 text-start">
+                        <div class="sandana-collapse-inner">
+                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
+                                ${FAQS_15.flatMap(g => g.items).map(item => {
+                                    const key = 'hfaq-' + item.n; const open = Boolean(state.openAccordions[key]);
+                                    return `<div class="rounded-2xl theme-surface-alt overflow-hidden"><button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start"><span class="text-xs sm:text-sm font-extrabold">${item.n}) ${item.q}</span><span data-accordion-arrow class="text-xs shrink-0">${open ? '▲' : '▼'}</span></button><div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}"><div class="sandana-collapse-inner"><p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec border-t border-thm">${item.a}</p></div></div></div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-home-directives" class="sandana-collapse ${isDirOpen ? 'open' : ''} mt-4 text-start">
+                        <div class="sandana-collapse-inner">
+                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
+                                ${DIRECTIVES_15.flatMap(g => g.items).map(item => {
+                                    const key = 'hdir-' + item.n; const open = Boolean(state.openAccordions[key]);
+                                    return `<div class="rounded-2xl theme-surface-alt overflow-hidden"><button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start"><span class="text-xs sm:text-sm font-extrabold">توجيه (${item.n}) — ${item.title}</span><span data-accordion-arrow class="text-xs shrink-0">${open ? '▲' : '▼'}</span></button><div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}"><div class="sandana-collapse-inner"><p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec border-t border-thm">${item.body}</p></div></div></div>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="media-broadcast-stage media-grid-pattern rounded-3xl p-5 sm:p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-thm relative z-10">
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-black">${t('mediaTitle')}</h2>
+                            <p class="text-xs sm:text-sm text-sec mt-1">${t('mediaSub')}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${quickCategories.map(qc => `<button type="button" onclick="jumpToCategorySlide('${qc.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold theme-surface hover:border-violet-400 text-sec">${qc.label}</button>`).join('')}
+                            <button type="button" onclick="navigateTo('media')" class="btn-iris-royal px-4 py-2 rounded-xl text-xs font-extrabold">${t('openMediaBtn')} ←</button>
+                        </div>
+                    </div>
+                    ${currentSlide ? `
+                    <div key="${state.slideMotionSeed}-${activeIdx}" onclick="navigateTo('media')" class="theme-surface rounded-3xl overflow-hidden cursor-pointer hover:border-violet-400 transition-all group animate-slide-stage relative z-10">
+                        <div class="grid grid-cols-1 md:grid-cols-12">
+                            <div class="md:col-span-5 relative h-60 md:h-auto bg-indigo-950/35">
+                                <img src="${escapeAttr(currentSlide.image)}" alt="${escapeAttr(currentSlide.title)}" class="w-full h-full object-cover" decoding="async">
+                                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-indigo-950/85 text-violet-100 text-xs font-bold">${escapeAttr(currentSlide.categoryName)}</span>
+                            </div>
+                            <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-700 dark:text-violet-300">${escapeAttr(currentSlide.date)}</span>
+                                    <h3 class="text-lg sm:text-2xl font-black mt-1.5 mb-2">${escapeAttr(currentSlide.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-sec leading-relaxed">${escapeAttr(currentSlide.summary)}</p>
+                                    ${currentSlide.externalUrl ? `<div class="mt-4"><a href="${escapeAttr(currentSlide.externalUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-ig-post text-xs font-extrabold">${buildInstagramIconSvg('w-4 h-4')}<span>${t('originalPostBtn')}</span><span>↗</span></a></div>` : ''}
+                                </div>
+                                <div onclick="event.stopPropagation()" class="pt-5 mt-5 border-t border-thm flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="prevSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-bold">${t('prevBtn')}</button>
+                                        <button type="button" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-bold">${t('nextBtn')}</button>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        ${slides.map((sl, i) => `<button type="button" onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === activeIdx ? 'w-7 bg-violet-400' : 'w-2.5 bg-violet-400/35'}"></button>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>` : ''}
+                </div>
+            </section>
+
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <div class="iris-signature-stage p-6 sm:p-10 text-center">
+                        <div id="iris-signature-svg-host">${buildSignatureSvgMarkup('home-' + state.homeSigSeed, true)}</div>
+                        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 relative z-10">
+                            <button type="button" onclick="replaySignatureAnimation()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs sm:text-sm font-extrabold">${t('replaySigBtn')}</button>
+                            <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'steps' ? 'bg-white text-indigo-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold">${t('sigStepsBtn')}</button>
+                            <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-indigo-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold">${t('founderSigBtn')}</button>
+                        </div>
+                    </div>
+                    ${state.sigPanel === 'steps' ? `<div class="p-6 sm:p-7 border-t border-thm space-y-3 animate-view">${SIGNATURE_STEPS_3.map(st => `<div class="p-4 rounded-2xl theme-surface-alt flex items-start gap-3.5"><span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${st.step}</span><div><h4 class="text-sm font-extrabold">${st.title}</h4><p class="text-xs sm:text-sm text-sec mt-1">${st.detail}</p></div></div>`).join('')}</div>` : ''}
+                    ${state.sigPanel === 'founder' ? `<div class="p-6 sm:p-7 border-t border-thm animate-view"><div class="p-5 rounded-2xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-4"><div><span class="text-xs font-extrabold text-indigo-800 dark:text-violet-200">${t('founderSigBtn')}</span><h3 class="text-xl font-black mt-0.5">${escapeAttr(state.structure.founder.name || t('founderName'))}</h3><p class="text-xs text-sec mt-1">${escapeAttr(state.structure.founder.role)}</p></div><button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold">${t('replaySigBtn')}</button></div></div>` : ''}
+                </div>
+            </section>`;
+        }
+
+        function jumpToCategorySlide(catId) {
+            if (catId === 'all') { state.slideIndex = 0; state.slideMotionSeed += 1; scheduleRender(); return; }
+            const idx = state.mediaList.findIndex(item => item.category === catId);
+            if (idx >= 0) { state.slideIndex = idx; state.slideMotionSeed += 1; scheduleRender(); }
+        }
+
+        function toggleAccordion(key, btnEl) {
+            const isOpen = !Boolean(state.openAccordions[key]);
+            state.openAccordions[key] = isOpen;
+            const collapseEl = document.getElementById('collapse-' + key);
+            if (collapseEl) collapseEl.classList.toggle('open', isOpen);
+            if (btnEl) { const arrow = btnEl.querySelector('[data-accordion-arrow]'); if (arrow) arrow.textContent = isOpen ? '▲' : '▼'; }
+        }
+
+        function toggleHomeDrawer(drawerKey) {
+            state.homeDrawer = state.homeDrawer === drawerKey ? null : drawerKey;
+            const isDirOpen = state.homeDrawer === 'directives';
+            const isFaqOpen = state.homeDrawer === 'faq';
+            document.getElementById('collapse-home-directives')?.classList.toggle('open', isDirOpen);
+            document.getElementById('collapse-home-faq')?.classList.toggle('open', isFaqOpen);
+        }
+
+        function startMediaAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => {
+                if (document.hidden) return;
+                if (state.route === 'home' && state.mediaList.length > 1) {
+                    state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
+                    state.slideMotionSeed += 1;
+                    scheduleRender();
+                }
+            }, 6500);
+        }
+
+        function nextSlide() { if (state.mediaList.length) { state.slideIndex = (state.slideIndex + 1) % state.mediaList.length; state.slideMotionSeed += 1; scheduleRender(); } }
+        function prevSlide() { if (state.mediaList.length) { state.slideIndex = (state.slideIndex - 1 + state.mediaList.length) % state.mediaList.length; state.slideMotionSeed += 1; scheduleRender(); } }
+        function goToSlide(idx) { state.slideIndex = idx; state.slideMotionSeed += 1; scheduleRender(); }
+        function toggleSignaturePanel(panelName) { state.sigPanel = state.sigPanel === panelName ? null : panelName; scheduleRender(); }
+        function triggerFounderSignature() { state.sigPanel = 'founder'; scheduleRender(); setTimeout(() => { replaySignatureAnimation(); showToast(t('founderSigBtn') + ': ' + (state.structure.founder.name || t('founderName'))); }, 30); }
+
+        /* =====================================================================
+         * 7. Secondary Pages & Structure Modal
+         * ===================================================================== */
+        function selectMediaTab(tabId) { state.mediaTab = tabId; state.slideIndex = 0; scheduleRender(); }
+
+        function renderMediaCenterPage() {
+            const tabs = [{ id: 'all', label: 'الكل' }, { id: 'news', label: 'الأخبار' }, { id: 'statements', label: 'البيانات' }, { id: 'field', label: 'الميدان' }];
+            const list = state.mediaTab === 'all' ? state.mediaList : state.mediaList.filter(m => m.category === state.mediaTab);
+            const safeIndex = list.length > 0 ? (state.slideIndex % list.length) : 0;
+            const activeItem = list.length > 0 ? list[safeIndex] : null;
+            return `
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div><h1 class="text-3xl sm:text-4xl font-black">المركز الإعلامي</h1><p class="text-xs sm:text-sm text-sec mt-1">الأخبار والبيانات الرسمية والتغطيات الميدانية</p></div>
+                    <a href="${escapeAttr(VICTORY_DAY_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl btn-ig-post text-xs font-extrabold">${buildInstagramIconSvg('w-4 h-4')}<span>يوم النصر العراقي — ${t('originalPostBtn')}</span><span>↗</span></a>
+                </div>
+                <div class="flex flex-wrap gap-2">${tabs.map(tb => `<button type="button" onclick="selectMediaTab('${tb.id}')" class="px-4 py-2 rounded-2xl text-xs font-extrabold ${state.mediaTab === tb.id ? 'btn-iris-royal' : 'theme-surface text-sec'}">${tb.label}</button>`).join('')}</div>
+                ${activeItem ? `<div class="theme-surface rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"><div class="lg:col-span-6 h-64 lg:h-auto"><img src="${escapeAttr(activeItem.image)}" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover"></div><div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between"><div><span class="px-3 py-0.5 rounded-full bg-violet-600/20 text-xs font-extrabold">${escapeAttr(activeItem.categoryName)}</span><h2 class="text-xl sm:text-2xl font-black mt-2 mb-3">${escapeAttr(activeItem.title)}</h2><p class="text-sm text-sec leading-loose">${escapeAttr(activeItem.body)}</p></div><div class="pt-5 mt-5 border-t border-thm flex items-center gap-2"><button type="button" onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt text-xs font-extrabold">${t('prevBtn')}</button><button type="button" onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt text-xs font-extrabold">${t('nextBtn')}</button></div></div></div>` : ''}
+            </section>`;
+        }
+
+        function shiftMediaCenterSlide(delta, total) { if (total) { state.slideIndex = (state.slideIndex + delta + total) % total; scheduleRender(); } }
+
+        function renderCombinedAboutDiscoverPage(defaultOpenSection = null) {
+            if (defaultOpenSection) {
+                state.openAccordions['comb-discover'] = defaultOpenSection === 'discover';
+                state.openAccordions['comb-about'] = defaultOpenSection === 'about';
+            }
+            const isDiscoverOpen = Boolean(state.openAccordions['comb-discover']);
+            const isAboutOpen = Boolean(state.openAccordions['comb-about']);
+            return `
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
+                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center"><h1 class="text-2xl sm:text-4xl font-black">تعرف على الحركة ومن نحن</h1></div>
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion('comb-discover', this)" class="w-full p-5 sm:p-6 flex items-center justify-between text-start"><h2 class="text-xl font-black">تعرف على الحركة</h2><span data-accordion-arrow class="text-xs font-bold">${isDiscoverOpen ? '▲' : '▼'}</span></button>
+                    <div id="collapse-comb-discover" class="sandana-collapse ${isDiscoverOpen ? 'open' : ''}"><div class="sandana-collapse-inner px-5 pb-6 space-y-3">${IRIS_PILLARS.map(p => `<div class="p-4 rounded-2xl theme-surface-alt"><h3 class="font-black text-indigo-800 dark:text-violet-200">${p.title}</h3><p class="text-xs sm:text-sm text-sec mt-1">${p.body}</p></div>`).join('')}</div></div>
+                </div>
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <button type="button" onclick="toggleAccordion('comb-about', this)" class="w-full p-5 sm:p-6 flex items-center justify-between text-start"><h2 class="text-xl font-black">من نحن</h2><span data-accordion-arrow class="text-xs font-bold">${isAboutOpen ? '▲' : '▼'}</span></button>
+                    <div id="collapse-comb-about" class="sandana-collapse ${isAboutOpen ? 'open' : ''}"><div class="sandana-collapse-inner px-5 pb-6 space-y-3">${WHO_IS_IRIS.map(item => `<div class="p-4 rounded-2xl theme-surface-alt"><h3 class="font-black text-indigo-800 dark:text-violet-200">${item.title}</h3><p class="text-xs sm:text-sm text-sec mt-1">${item.body}</p></div>`).join('')}</div></div>
+                </div>
+            </section>`;
+        }
+
+        function renderMemberAvatarSquare(member, sizeClass = 'w-20 h-20', iconClass = 'w-10 h-10') {
+            if (member && member.photoDataUrl) return `<div class="${sizeClass} mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-violet-400/50 mb-3"><img src="${member.photoDataUrl}" alt="${escapeAttr(member.name)}" class="w-full h-full object-cover"></div>`;
+            return `<div class="${sizeClass} mx-auto rounded-2xl theme-surface-alt border-2 border-violet-400/50 flex flex-col items-center justify-center mb-3"><svg class="${iconClass} text-indigo-700 dark:text-violet-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg><span class="text-[9px] text-mut mt-0.5">${t('unknownPhoto')}</span></div>`;
+        }
+
+        function renderStructurePage() {
+            const f = state.structure.founder;
+            return `
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 animate-view">
+                <div class="text-center"><h1 class="text-3xl sm:text-4xl font-black">هيكلة الحركة</h1></div>
+                <div class="flex justify-center"><button type="button" onclick="openLeaderModal('founder')" class="w-72 rounded-3xl theme-surface p-6 text-center">${renderMemberAvatarSquare(f, 'w-24 h-24', 'w-12 h-12')}<h2 class="text-lg font-black">${escapeAttr(f.name)}</h2><span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-violet-600/20 text-xs font-extrabold">${escapeAttr(f.role)}</span></button></div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${state.structure.leaders.map(l => `<button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl theme-surface p-4 text-center">${renderMemberAvatarSquare(l, 'w-14 h-14', 'w-7 h-7')}<h4 class="text-xs sm:text-sm font-black">${escapeAttr(l.name)}</h4><span class="text-[10px] text-mut block mt-1">${escapeAttr(l.role)}</span></button>`).join('')}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${state.structure.council.map(c => `<button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl theme-surface p-4 text-center">${renderMemberAvatarSquare(c, 'w-14 h-14', 'w-7 h-7')}<h4 class="text-xs sm:text-sm font-black">${escapeAttr(c.name)}</h4><span class="text-[10px] text-mut block mt-1">${escapeAttr(c.role)}</span></button>`).join('')}</div>
+            </section>`;
+        }
+
+        function openLeaderModal(id) {
+            const person = getStructureMemberById(id) || state.structure.founder;
+            const photoBox = document.getElementById('lm-photo-box');
+            if (photoBox) photoBox.innerHTML = person.photoDataUrl ? `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name)}" class="w-full h-full object-cover">` : `<svg class="w-14 h-14 text-violet-400/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg>`;
+            document.getElementById('lm-name').textContent = person.name || '-';
+            document.getElementById('lm-role').textContent = person.role || '';
+            document.getElementById('lm-bio-label').textContent = t('bioLabel');
+            document.getElementById('lm-tasks-label').textContent = t('tasksLabel');
+            document.getElementById('lm-bio').textContent = (!person.bio || person.bio === 'لم تُنشر نبذة') ? t('noBio') : person.bio;
+            document.getElementById('lm-tasks').textContent = (!person.tasks || person.tasks === 'لم تُنشر نبذة') ? t('noBio') : person.tasks;
+            const m = document.getElementById('leader-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function closeLeaderModal() { const m = document.getElementById('leader-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function renderLegalPage() {
+            const comfortCls = state.atmosphere.comfortReading ? 'comfort-reading' : '';
+            return `
+            <div class="reading-progress-track"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view ${comfortCls}">
+                <div class="theme-surface rounded-3xl p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl sm:text-5xl font-black">الدليل القانوني للحركة</h1>
+                        <p class="text-xs sm:text-sm text-sec mt-2">المستشار القانوني: جعفر كرار البحراني</p>
+                    </div>
+                    <button type="button" onclick="toggleComfortReading()" class="px-4 py-2.5 rounded-2xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold self-start sm:self-auto">
+                        ${state.atmosphere.comfortReading ? 'تباعد قياسي' : 'وضع قراءة مريح'}
+                    </button>
+                </div>
+                ${LEGAL_7.map(item => `<div class="theme-surface rounded-3xl p-6"><span class="text-xs font-black text-indigo-700 dark:text-violet-300">${item.lawRef}</span><h2 class="text-lg font-black mt-1">${item.num}) ${item.title}</h2><p class="text-sm text-sec mt-2">${item.detail}</p></div>`).join('')}
+            </section>`;
+        }
+
+        function renderNationalProgramPage() {
+            const comfortCls = state.atmosphere.comfortReading ? 'comfort-reading' : '';
+            return `
+            <div class="reading-progress-track"><div id="reading-progress-bar" class="reading-progress-bar"></div></div>
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view ${comfortCls}">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex gap-3">
+                        <button type="button" onclick="state.programTab='directives';scheduleRender();" class="px-5 py-3 rounded-2xl text-sm font-extrabold ${state.programTab==='directives'?'btn-iris-royal':'theme-surface'}">${t('navDirectives')}</button>
+                        <button type="button" onclick="state.programTab='faq';scheduleRender();" class="px-5 py-3 rounded-2xl text-sm font-extrabold ${state.programTab==='faq'?'btn-iris-royal':'theme-surface'}">${t('navFaq')}</button>
+                    </div>
+                    <button type="button" onclick="toggleComfortReading()" class="px-4 py-2.5 rounded-2xl theme-surface-alt hover:border-violet-400 text-xs font-extrabold">
+                        ${state.atmosphere.comfortReading ? 'تباعد قياسي' : 'وضع قراءة مريح'}
+                    </button>
+                </div>
+                ${state.programTab==='directives'?DIRECTIVES_15.flatMap(g=>g.items).map(it=>`<div class="theme-surface rounded-2xl p-5"><h3 class="font-black">توجيه (${it.n}) — ${it.title}</h3><p class="text-sm text-sec mt-1.5">${it.body}</p></div>`).join(''):FAQS_15.flatMap(g=>g.items).map(it=>`<div class="theme-surface rounded-2xl p-5"><h3 class="font-black">${it.n}) ${it.q}</h3><p class="text-sm text-sec mt-1.5">${it.a}</p></div>`).join('')}
+            </section>`;
+        }
+
+        function renderNationalProgramPage() {
+            return `<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view"><div class="flex gap-3"><button type="button" onclick="state.programTab='directives';scheduleRender();" class="px-5 py-3 rounded-2xl text-sm font-extrabold ${state.programTab==='directives'?'btn-iris-royal':'theme-surface'}">${t('navDirectives')}</button><button type="button" onclick="state.programTab='faq';scheduleRender();" class="px-5 py-3 rounded-2xl text-sm font-extrabold ${state.programTab==='faq'?'btn-iris-royal':'theme-surface'}">${t('navFaq')}</button></div>${state.programTab==='directives'?DIRECTIVES_15.flatMap(g=>g.items).map(it=>`<div class="theme-surface rounded-2xl p-5"><h3 class="font-black">توجيه (${it.n}) — ${it.title}</h3><p class="text-sm text-sec mt-1.5">${it.body}</p></div>`).join(''):FAQS_15.flatMap(g=>g.items).map(it=>`<div class="theme-surface rounded-2xl p-5"><h3 class="font-black">${it.n}) ${it.q}</h3><p class="text-sm text-sec mt-1.5">${it.a}</p></div>`).join('')}</section>`;
+        }
+
+        function renderIphoneInstallPage() {
+            return `<section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-4 animate-view"><div class="theme-surface rounded-3xl p-7 text-center"><h1 class="text-3xl font-black">${t('navIphone')}</h1></div>${IPHONE_STEPS_3.map(s=>`<div class="theme-surface rounded-2xl p-5"><h2 class="font-black">${s.title}</h2><p class="text-sm text-sec mt-1">${s.detail}</p></div>`).join('')}</section>`;
+        }
+
+        function renderAndroidInstallPage() {
+            return `<section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-4 animate-view"><div class="theme-surface rounded-3xl p-7 text-center"><h1 class="text-3xl font-black">${t('navAndroid')}</h1><button type="button" onclick="triggerAndroidInstallPrompt(false)" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold mt-4">${state.isAppInstalled?t('androidInstalledBadge'):t('androidInstallAction')}</button></div>${ANDROID_STEPS_3.map(s=>`<div class="theme-surface rounded-2xl p-5"><h2 class="font-black">${s.title}</h2><p class="text-sm text-sec mt-1">${s.detail}</p></div>`).join('')}</section>`;
+        }
+
+        function renderJoinPreviewSandboxPage() {
+            const d = state.joinDraft || {};
+            const hasDraft = Boolean((d.fullName && d.fullName.trim()) || (d.motivation && d.motivation.trim()) || d.submittedAt);
+            return `
+            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5 animate-view">
+                <div class="theme-surface rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold text-indigo-700 dark:text-violet-300">حالة طلبي المحلية</span>
+                        <h2 class="text-base sm:text-lg font-black mt-0.5">
+                            ${hasDraft ? `توجد مسودة محفوظة على هذا الجهاز (${escapeAttr(d.fullName || 'بدون اسم')} • ${escapeAttr(d.governorate || '')})` : 'لا توجد مسودة محفوظة حالياً على هذا الجهاز'}
+                        </h2>
+                    </div>
+                    ${hasDraft ? `<button type="button" onclick="clearJoinPreviewDraft()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-extrabold shrink-0">مسح المسودة</button>` : ''}
+                </div>
+
+                <form onsubmit="handleJoinPreviewSubmit(event)" class="theme-surface rounded-3xl p-7 space-y-4">
+                    <h1 class="text-3xl font-black">${t('navJoin')}</h1>
+                    <input id="join-full-name" type="text" required value="${escapeAttr(d.fullName||'')}" placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
+                    <select id="join-governorate" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">${IRAQ_GOVERNORATES.map(g=>`<option value="${escapeAttr(g)}" ${d.governorate===g?'selected':''}>${escapeAttr(g)}</option>`).join('')}</select>
+                    <textarea id="join-motivation" rows="2" placeholder="نبذة مختصرة (اختياري)" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">${escapeAttr(d.motivation||'')}</textarea>
+                    <button type="submit" class="btn-iris-royal px-6 py-3 rounded-2xl text-sm font-extrabold">حفظ مسودة المعاينة محلياً</button>
+                </form>
+            </section>`;
+        }
+
+        function handleJoinPreviewSubmit(e) {
+            e.preventDefault();
+            state.joinDraft = {
+                ...state.joinDraft,
+                fullName: document.getElementById('join-full-name')?.value || '',
+                governorate: document.getElementById('join-governorate')?.value || 'بغداد',
+                motivation: document.getElementById('join-motivation')?.value || '',
+                submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            safeWriteJson(STORAGE_JOIN_KEY, state.joinDraft);
+            playSubtleChime(587, 0.14);
+            showToast('تم حفظ مسودة المعاينة محلياً.');
+            scheduleRender();
+        }
+
+        function clearJoinPreviewDraft() {
+            state.joinDraft = { fullName: '', governorate: 'بغداد', ageGroup: '18 - 25', track: 'المبادرات الشبابية والبيئية', motivation: '', pledgeAccepted: true, submittedAt: '' };
+            safeWriteJson(STORAGE_JOIN_KEY, state.joinDraft);
+            showToast('تم مسح المسودة المحلية.');
+            scheduleRender();
+        }
+
+        function handleJoinPreviewSubmit(e) {
+            e.preventDefault();
+            state.joinDraft = { ...state.joinDraft, fullName: document.getElementById('join-full-name')?.value || '', governorate: document.getElementById('join-governorate')?.value || 'بغداد', submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+            safeWriteJson(STORAGE_JOIN_KEY, state.joinDraft);
+            showToast('تم حفظ مسودة المعاينة محلياً.');
+        }
+
+        function renderContactPage() {
+            return `<section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view"><form onsubmit="event.preventDefault();showToast('معاينة نموذج فقط');" class="theme-surface rounded-3xl p-7 space-y-4"><h1 class="text-3xl font-black">${t('navContact')}</h1><input type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-3 rounded-2xl theme-input text-sm"><textarea rows="4" required placeholder="نص الرسالة..." class="w-full px-4 py-3 rounded-2xl theme-input text-sm"></textarea><button type="submit" class="w-full btn-iris-royal py-3.5 rounded-2xl text-sm font-extrabold">إرسال الرسالة</button></form></section>`;
+        }
+
+        /* =====================================================================
+         * 8. Continuous Lightweight Canvas Snowfall (#snowCanvas, z-index 95)
+         * ===================================================================== */
+        (function initIrisSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, flakes = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = window.innerWidth < 640 ? 44 : 80;
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.6 + 0.9,
+                    vy: Math.random() * 0.8 + 0.35,
+                    vx: (Math.random() - 0.5) * 0.32,
+                    op: Math.random() * 0.6 + 0.25,
+                    sw: Math.random() * Math.PI * 2,
+                    sws: Math.random() * 0.015 + 0.005
+                }));
+            }
+
+            function tick() {
+                if (!document.hidden) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < flakes.length; i++) {
+                        const f = flakes[i];
+                        f.sw += f.sws;
+                        f.y += f.vy;
+                        f.x += Math.sin(f.sw) * 0.42 + f.vx;
+                        if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
+                        if (f.x > width + 10) f.x = -10;
+                        if (f.x < -10) f.x = width + 10;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255,255,255,${f.op})`;
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            tick();
+        })();
+
+        /* =====================================================================
+         * 9. 7-Step New Year / Christmas Ink-Reveal Intro Controller
+         * ===================================================================== */
+        const INTRO_STEPS_7 = [
+            {
+                badge: '',
+                title: 'حكاية إيرس',
+                paragraphs: [
+                    'لم تكن البداية مجرد فكرةٍ عابرة، ولا حلماً يُقال في المجالس ثم يُنسى.. بل كانت ولادةُ أملٍ حقيقي في ليالٍ طويلة سهرنا فيها على صوت التحديات، وتعبنا وضحّينا بصمتٍ كي نرسم طريقاً يليق بأحلامنا وأحلام كل من يؤمن بالتغيير.',
+                    'كانت لحظاتُ التأسيس ثقيلةً بمسؤوليتها، لكنها كانت مضيئةً بصدق النوايا. كل خطوةٍ خطوناها، وكل عقبةٍ تجاوزناها، كانت تقول لنا إن هذا التعب لم يذهب سدى.'
+                ],
+                legalTips: [],
+                signature: 'هكذا وُلدت إيرس.. فكرةً نقيةً تكبر كل يوم',
+                buttonText: 'انتقل للتالي'
+            },
+            {
+                badge: 'مباركة العام الجديد',
+                title: 'عام جديد.. وعائلة واحدة',
+                paragraphs: [
+                    'مع إشراقة العام الجديد وأجواء الكريسماس الدافئة، تتقدم حركة إيرس الوطنية بأسمى آيات التهاني والتبريكات لكل قلبٍ ينبض بالأمل والخير.',
+                    'نحن في حركة إيرس الوطنية لسنا مجرد إطارٍ أو اسم، بل نحن عائلةٌ واحدة يجمعنا الأمل والمحبة والمسؤولية المشتركة.'
+                ],
+                legalTips: [],
+                signature: 'كل عام وعائلة إيرس الوطنية بألف خير',
+                buttonText: 'انتقل للتالي'
+            },
+        (function initIrisSparkles() {
+            const canvas = document.getElementById('sparkleCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, orbs = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = window.innerWidth < 640 ? 14 : 24;
+                orbs = Array.from({ length: count }, (_, idx) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 14 + 5,
+                    vx: (Math.random() - 0.5) * 0.18,
+                    vy: (Math.random() - 0.5) * 0.14,
+                    phase: Math.random() * Math.PI * 2,
+                    isGold: idx % 3 === 0
+                }));
+            }
+
+            function tick() {
+                if (!document.hidden && state.atmosphere.sparkleEnabled) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < orbs.length; i++) {
+                        const o = orbs[i];
+                        o.phase += 0.014;
+                        o.x += o.vx;
+                        o.y += o.vy;
+                        if (o.x < -40) o.x = width + 40;
+                        if (o.x > width + 40) o.x = -40;
+                        if (o.y < -40) o.y = height + 40;
+                        if (o.y > height + 40) o.y = -40;
+
+                        const alpha = 0.08 + (Math.sin(o.phase) + 1) * 0.07;
+                        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+                        if (o.isGold) {
+                            grad.addColorStop(0, `rgba(243, 229, 171, ${alpha})`);
+                            grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                        } else {
+                            grad.addColorStop(0, `rgba(176, 152, 255, ${alpha})`);
+                            grad.addColorStop(1, 'rgba(102, 73, 227, 0)');
+                        }
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                } else if (!state.atmosphere.sparkleEnabled) {
+                    ctx.clearRect(0, 0, width, height);
+                }
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            tick();
+        })();
+
+        /* =====================================================================
+         * 8b. Continuous Lightweight Canvas Snowfall (#snowCanvas, z-index 95)
+         * ===================================================================== */
+        (function initIrisSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, flakes = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = window.innerWidth < 640 ? 44 : 80;
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2.6 + 0.9,
+                    vy: Math.random() * 0.8 + 0.35, vx: (Math.random() - 0.5) * 0.32,
+                    op: Math.random() * 0.6 + 0.25, sw: Math.random() * Math.PI * 2, sws: Math.random() * 0.015 + 0.005
+                }));
+            }
+
+            function tick() {
+                if (!document.hidden && state.atmosphere.snowEnabled) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < flakes.length; i++) {
+                        const f = flakes[i];
+                        f.sw += f.sws; f.y += f.vy; f.x += Math.sin(f.sw) * 0.42 + f.vx;
+                        if (f.y > height + 10) { f.y = -10; f.x = Math.random() * width; }
+                        if (f.x > width + 10) f.x = -10;
+                        if (f.x < -10) f.x = width + 10;
+                        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255,255,255,${f.op})`; ctx.fill();
+                    }
+                } else if (!state.atmosphere.snowEnabled) {
+                    ctx.clearRect(0, 0, width, height);
+                }
+                requestAnimationFrame(tick);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            tick();
+        })();
+
+        /* =====================================================================
+         * 8c. Shareable Greeting Card Canvas & Quick Intro Jump Helpers
+         * ===================================================================== */
+        function jumpToIntroMessage(stepIdx) {
+            const safeIdx = Math.max(0, Math.min(INTRO_STEPS_7.length - 1, Number(stepIdx) || 0));
+            introStepIndex = safeIdx;
+            const overlay = document.getElementById('iris-intro-overlay');
+            const card = document.getElementById('iris-intro-card');
+            if (card) { card.scrollTop = 0; card.classList.remove('opacity-0', 'translate-y-3'); }
+            overlay?.classList.remove('iris-intro-hidden');
+            playSubtleChime(528, 0.14);
+            renderIntroStep(safeIdx);
+        }
+
+        function drawGreetingCardCanvas(source = 'home') {
+            const canvas = document.getElementById('greetingCardCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#1D1448');
+            grad.addColorStop(0.55, '#3E2B94');
+            grad.addColorStop(1, '#6C4EE6');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(24, 24, w - 48, h - 48);
+
+            const iconDataUri = generateSunEmblemPngDataUri(192);
+            const drawText = () => {
+                ctx.fillStyle = '#F3E5AB';
+                ctx.font = 'bold 24px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('حركة إيرس الوطنية • IRIS NATIONAL MOVEMENT', w / 2, source === 'intro' ? 255 : 275);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '900 44px Cairo, sans-serif';
+                ctx.fillText('كل عام وعائلة إيرس بألف خير', w / 2, 340);
+
+                ctx.fillStyle = '#E9D5FF';
+                ctx.font = '700 24px Cairo, sans-serif';
+                ctx.fillText('لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ', w / 2, 415);
+            };
+
+            if (iconDataUri) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(w / 2, 145, 62, 0, Math.PI * 2);
+                    ctx.clip();
+                    ctx.drawImage(img, w / 2 - 62, 83, 124, 124);
+                    ctx.restore();
+                    drawText();
+                };
+                img.src = iconDataUri;
+            } else {
+                drawText();
+            }
+        }
+
+        function openGreetingCardModal(source = 'home') {
+            const modal = document.getElementById('greeting-card-modal');
+            if (!modal) return;
+            drawGreetingCardCanvas(source);
+            playSubtleChime(660, 0.16);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGreetingCardModal() {
+            const modal = document.getElementById('greeting-card-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadGreetingCardPng() {
+            const canvas = document.getElementById('greetingCardCanvas');
+            if (!canvas) return;
+            try {
+                const link = document.createElement('a');
+                link.download = 'iris-new-year-greeting.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('تم تنزيل بطاقة المعايدة PNG.');
+            } catch (err) {
+                showToast('تعذر التنزيل المباشر في هذه المعاينة.');
+            }
+        }
+
+        function copyGreetingCardText() {
+            const quote = document.getElementById('greeting-card-quote')?.textContent?.trim() || 'كل عام وحركة إيرس الوطنية بألف خير.';
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(quote).catch(() => {});
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = quote;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                showToast('تم نسخ نص التهنئة.');
+            } catch (err) {
+                showToast('تعذر النسخ التلقائي.');
+            }
+        }
+
+        function replayNewYearIntro() {
+            try { localStorage.removeItem(INTRO_STORAGE_KEY); } catch (e) {}
+            introStepIndex = 0;
+            const overlay = document.getElementById('iris-intro-overlay');
+            const card = document.getElementById('iris-intro-card');
+            if (card) { card.scrollTop = 0; card.classList.remove('opacity-0', 'translate-y-3'); }
+            overlay?.classList.remove('iris-intro-hidden');
+            renderIntroStep(0);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            state.installPromptReady = true;
+            if (state.route === 'android-install') scheduleRender();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            state.installPromptReady = false;
+            state.isAppInstalled = true;
+            safeWriteJson(STORAGE_ANDROID_INSTALLED_KEY, true);
+            closeAndroidInstallModal();
+            showToast(t('androidInstalledToast'));
+            scheduleRender();
+        });
+
+        (function bootIrisApp() {
+            detectStandaloneMode();
+            applyTheme();
+            renderStaticSunEmblems();
+            applyLanguageDirection();
+            syncAtmosphereUI();
+            registerDynamicServiceWorker();
+            renderPage();
+
+            let seenIntro = false;
+            try { seenIntro = localStorage.getItem(INTRO_STORAGE_KEY) === 'true'; } catch (e) { seenIntro = false; }
+            const overlay = document.getElementById('iris-intro-overlay');
+            if (seenIntro) {
+                overlay?.classList.add('iris-intro-hidden');
+            } else {
+                renderIntroStep(0);
+            }
+        })();
+    </script>
+</body>
+</html>
